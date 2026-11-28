@@ -1,0 +1,3 @@
+yt-* skills (11) from https://github.com/jakeschincariol/youtube-agent-skill  (commit a2feb21, 2026-09-16, MIT: see yt-agent-skill.LICENSE)
+Local change vs upstream: the voice profile path "~/.claude/youtube/voice.md" in the SKILL.md files was changed to "brand-kit/voice.md" (workspace root).
+Each .claude/skills/yt-* is a junction to skills/yt-* so Claude Code auto-loads it.

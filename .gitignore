@@ -1,0 +1,71 @@
+# .gitignore for the AI video workspace.
+# Rule: the repository holds the FRAMEWORK (scripts, prompts, templates, docs, skills, tools,
+# CLAUDE.md). It does NOT hold installed tools, generated media, episode content, logs or
+# anything that names this computer. Copy of this file: templates/gitignore.template
+
+# --- Installed tools and caches (scripts/setup-video-production.ps1 rebuilds them) ---
+.tools/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+**/.hyperframes/
+**/.transcode-cache/
+**/.waveform-cache/
+
+# --- Local-only: logs and reports contain this machine's paths and user name ---
+logs/
+*.log
+
+# --- Claude Code: skill links point at local absolute paths and are rebuilt by setup ---
+.claude/skills/
+.claude/settings.local.json
+
+# --- Secrets: never commit these ---
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# --- Generated and personal media (large; back it up separately, see the guide) ---
+raw/*
+!raw/README.md
+exports/*
+!exports/README.md
+projects/*
+!projects/README.md
+b-rolls/*
+!b-rolls/README.md
+inspirations/*
+!inspirations/README.md
+transcripts/*
+!transcripts/README.md
+assets/*/*
+!assets/*/README.md
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.zip
+
+# --- Episode content (yours, not the framework). Remove a line to track that file. ---
+references/EP[0-9]*
+references/episode-log.csv
+references/flow-prompts/EP[0-9]*
+references/flow-prompts/clip-log.csv
+
+# --- Older files that the scripts/ folder replaces ---
+setup.ps1
+*.docx
+niche-research.md
+
+# --- Operating system and editor files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

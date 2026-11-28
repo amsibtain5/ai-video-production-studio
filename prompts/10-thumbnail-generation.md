@@ -1,0 +1,41 @@
+# 10 · Thumbnail generation
+
+**Purpose:** create thumbnails (16:9 for YouTube, 9:16 cover for Shorts/TikTok/Reels) that stay readable at feed size and match the title.
+**Stage:** 10 of 12 (thumbnail).
+**Skills and tools:** `/yt-package` (`title.py`: title and thumbnail text as a pair), FFmpeg (frame extraction), the Chrome used by HyperFrames (renders an HTML layout to PNG). There is **no image-generation tool** in this workspace: thumbnails are built from your video frames or from images you create elsewhere (Flow image tool).
+
+## Inputs
+- The video clips or final video, plus the title candidates.
+- Brand elements in `brand-kit/` and the AI label rule (add a small "AI STORY" tag).
+
+## Outputs
+- `exports/{EPISODE}/thumbnails/{EPISODE}_thumb_16x9.jpg` (1280x720, under 2 MB) and `{EPISODE}_thumb_9x16.jpg` (1080x1920).
+- Title and thumbnail text recorded in `references/episode-log.csv`.
+
+## Prompt
+```text
+Create thumbnails for {EPISODE}. Follow CLAUDE.md. Use the yt-package skill.
+
+Verify first: the final video or the clips exist; exports/{EPISODE}/thumbnails/ does not already contain {EPISODE}_thumb_* (if it does, ask before replacing; otherwise write _v2).
+
+1. Write 10 title candidates, lint them (.\.venv\Scripts\python.exe .claude\skills\yt-package\title.py <titles.txt>), then test 4 thumbnail texts against the best title (--title "..." --thumb "..."). Rules: thumbnail text 3 words or fewer, different words from the title, a number or name in the title.
+2. Choose frames: extract candidates with ffmpeg (-ss <t> -frames:v 1) from the 3 most striking shots (a clear face or expression, strong contrast, one subject). Show me a comparison sheet.
+3. Design (HTML rendered with the HyperFrames Chrome, headless screenshot): large readable text (at least 20% of the height), thick outline, one accent color matching the video, subject on one side and text on the other, dark vignette for contrast, small "AI STORY" tag. For the 9:16 cover keep text inside x 120 to 780 and y 288 to 1248.
+4. Evaluate: shrink each thumbnail to 320 px wide and describe what is still readable. If the text is not readable at that size, enlarge it or cut words.
+5. Save JPG files (quality 90 or better, under 2 MB for YouTube) and update references/episode-log.csv (thumbnail_text, thumbnail_files).
+Do not use a real person's face, a logo you do not own, or text promising something the video does not deliver.
+```
+
+## Checklist
+| Check | Standard |
+|---|---|
+| Size and format | 1280x720 JPG/PNG under 2 MB (YouTube); 9:16 cover 1080x1920 |
+| Readable at feed size | text legible at about 320 px wide |
+| Contrast | text against a dark or blurred area, outline 8 to 12 px |
+| Faces/expressions | one clear face or subject; a fictional character is fine |
+| Consistency | same fonts and accent color across episodes |
+| Honesty | the thumbnail shows something that is in the video |
+
+## Check before moving on
+- [ ] Title and thumbnail text are a pair (the linter shows no "duplicate").
+- [ ] Both thumbnails are saved and logged.

@@ -1,0 +1,37 @@
+# 02 · Script generation
+
+**Purpose:** turn the chosen idea into a short spoken script with a scored hook, one beat per shot.
+**Stage:** 2 of 12 (content and script).
+**Skills and tools:** `/yt-script` (`hookscore.py`), `/yt-package`, `brand-kit\voice.md`.
+
+## Inputs
+- The chosen idea from `references/{EPISODE}_research.md`.
+- `brand-kit/voice.md` (narrator rules: US English, short sentences, 24 words per beat or fewer).
+- Target length (default about 55 to 60 seconds, 8 beats of about 8 seconds).
+
+## Outputs
+- `references/{EPISODE}_script.md`: scored hooks, spoken script (one beat per shot), runtime estimate, on-screen notes.
+- `references/{EPISODE}_brief.md` filled in (create it with `.\scripts\new-episode.ps1 -Episode {EPISODE}` if missing).
+
+## Prompt
+```text
+Write the script for {EPISODE}: "{IDEA}". Use the yt-script skill and read brand-kit/voice.md first.
+
+Verify first: references/{EPISODE}_research.md must exist; if references/{EPISODE}_script.md already exists, ask me before overwriting it.
+
+Rules:
+- {N} beats, one per 8-second shot, each narration line 24 words or fewer, US English, short plain sentences, numbers spelled out.
+- Hook in the first 2 seconds. Write FIVE hook options, score them with hookscore.py
+  (.\.venv\Scripts\python.exe .claude\skills\yt-script\hookscore.py <hooks.txt>), keep the top two with their scores.
+  Stories score low on that tool by design (it rewards advice hooks), so also say which hook creates the strongest question in the first second.
+- A turn by beat 2, the payoff by beat {N-1}, a single ask at the end. No channel intro, no "before we start".
+- Never invent statistics or sources; story numbers are fiction and must be labelled as such.
+- Mark every beat with [ON SCREEN: ...].
+Save to references/{EPISODE}_script.md. Count the narration words with a command and report the runtime at 150 words per minute.
+End with: ship it, or change it?
+```
+
+## Check before moving on
+- [ ] Every narration line fits its shot (24 words or fewer).
+- [ ] Hook scores are shown and the choice is explained.
+- [ ] Nothing in the script claims to be real or true (see `voice.md`).

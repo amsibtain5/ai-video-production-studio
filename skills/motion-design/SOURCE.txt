@@ -1,0 +1,1 @@
+Source: https://github.com/LottieFiles/motion-design-skill  (commit f9a8a04, 2026-05-18, v1.0.0, MIT). Reviewed before install: Markdown only, no code. Unmodified.

@@ -1,0 +1,7 @@
+# Python packages for the local .venv (installed by scripts\setup-video-production.ps1).
+# torch (CPU build) is installed separately from https://download.pytorch.org/whl/cpu
+openai-whisper==20250625
+yt-dlp[default]==2026.10.26
+# local AI voice (used by "speak" / npx hyperframes tts)
+kokoro-onnx==0.6.1
+soundfile==0.14.0

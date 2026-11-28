@@ -1,0 +1,1 @@
+Source: https://github.com/bradautomates/claude-video  (commit 03ceb42, release 0.3.2, MIT)

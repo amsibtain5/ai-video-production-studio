@@ -1,0 +1,2 @@
+- `Deep-Whoosh-1_eab8a6e2.mp3` — "Deep Whoosh #1" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Kinoton/sounds/351256
+- `Komiku-02-Chill-Out-Theme_e51023b6.ogx` — "Komiku - 02 - Chill Out Theme" by Komiku is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/deed.en/. Source: https://commons.wikimedia.org/w/index.php?curid=90263195

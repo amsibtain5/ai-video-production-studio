@@ -1,0 +1,18 @@
+# flow-prompts
+Everything about generating clips in Google Flow, so results stay consistent and nothing is lost.
+
+| File | Use |
+|---|---|
+| `style-bible.md` | One description of your channel's look and recurring characters. Paste its key lines into every prompt so clips match. |
+| `prompt-template.md` | A reusable structure for a single clip prompt. |
+| `clip-log.csv` | One row per generated clip: prompt, settings, verdict, where it was used. Open in Excel. Starts empty (header only). |
+| `EPxx_prompts.md` | Created per episode by `prompts/04-ai-video-generation-prompts.md`: one ready-to-paste Flow prompt per shot. |
+
+## Workflow
+1. Write or update the episode plan in `references/` (script, shot list).
+2. For each shot, fill `prompt-template.md`, generate in Flow, then add a row to `clip-log.csv`.
+3. Download the keepers into `raw/EPxx/` (Flow clips are source material; never edit them in place). Name them like `EPxx_S03_v2.mp4` (shot 3, version 2) and record that name in the log.
+4. Before editing, check each clip for glitches (extra fingers, warped text, flicker, mismatched audio). Anything doubtful: regenerate rather than hide it in the edit.
+5. Edit, then export with `export-formats` (see CLAUDE.md).
+
+Check your Flow plan's terms for watermark and commercial-use rules before publishing.

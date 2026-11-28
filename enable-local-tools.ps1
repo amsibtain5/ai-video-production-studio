@@ -1,0 +1,42 @@
+# Dot-source in PowerShell:  . .\enable-local-tools.ps1
+# Puts the folder-local Node, FFmpeg and Python venv (Whisper, yt-dlp) first on PATH for this session only.
+$root = $PSScriptRoot
+$env:PATH = "$root\.tools\node;$root\.tools\ffmpeg\bin;$root\.venv\Scripts;$root\node_modules\.bin;$env:PATH"
+$env:VIRTUAL_ENV = "$root\.venv"
+$env:HYPERFRAMES_FFMPEG_PATH = "$root\.tools\ffmpeg\bin\ffmpeg.exe"    # HyperFrames ignores plain PATH entries
+$env:HYPERFRAMES_FFPROBE_PATH = "$root\.tools\ffmpeg\bin\ffprobe.exe"
+$env:XDG_CACHE_HOME = "$root\.tools\cache"   # Whisper models download to .tools\cache\whisper
+Write-Host "AI video editor env active: node $(node --version), $((ffmpeg -version | Select-Object -First 1).Split(' ')[2])"
+
+# yt-dlp needs a JS runtime for YouTube; use the local Node
+# (run through python -m so the commands keep working if the folder is renamed or moved; the .exe launchers in .venv store absolute paths)
+function yt-dlp { & "$root\.venv\Scripts\python.exe" -m yt_dlp --js-runtimes "node:$root\.tools\node\node.exe" @args }
+
+# Whisper speech-to-text (same reason as above)
+function whisper { & "$root\.venv\Scripts\python.exe" -m whisper @args }
+
+# Free SFX / music search + download (Openverse)
+function sfx { & "$root\.venv\Scripts\python.exe" "$root\tools\sfx.py" @args }
+
+# watch skill (github.com/bradautomates/claude-video): keep its config/cache inside the workspace
+# instead of the user profile:  watch "<url-or-file>" --question "..."   |   watch-setup --json
+function Invoke-WatchScript($script, $rest) {
+    $h = "$root\.tools\home"; $bak = @($env:USERPROFILE, $env:HOME, $env:APPDATA)
+    $env:USERPROFILE = $h; $env:HOME = $h; $env:APPDATA = "$h\AppData\Roaming"
+    try { & "$root\.venv\Scripts\python.exe" "$root\skills\watch\scripts\$script" @rest }
+    finally { $env:USERPROFILE, $env:HOME, $env:APPDATA = $bak }
+}
+function watch { Invoke-WatchScript 'watch.py' $args }
+function watch-setup { Invoke-WatchScript 'setup.py' $args }
+
+# One master video -> YouTube 16:9, Shorts/TikTok/Reels 9:16, feed 4:5 (loudness matched, optional captions)
+function export-formats { & "$root\.venv\Scripts\python.exe" "$root\tools\export_formats.py" @args }
+
+# Cut vertical Shorts out of a long video from a list of timestamps (crop focus, captions, loudness)
+function cut-shorts { & "$root\.venv\Scripts\python.exe" "$root\tools\cut_shorts.py" @args }
+
+# HyperFrames text-to-speech (kokoro) must use the workspace venv
+$env:HYPERFRAMES_PYTHON = "$root\.venv\Scripts\python.exe"
+
+# AI voiceover (Kokoro, local): speak "text" --voice af_heart -o out.wav  (model is kept in .tools\cache\hyperframes\tts)
+function speak { $a = $args; $old = $env:HYPERFRAMES_CACHE_DIR; $env:HYPERFRAMES_CACHE_DIR = "$root\.tools\cache\hyperframes"; try { npx hyperframes tts @a } finally { $env:HYPERFRAMES_CACHE_DIR = $old } }
