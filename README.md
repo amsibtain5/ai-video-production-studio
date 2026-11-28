@@ -1,4 +1,4 @@
-# AI Video Editor
+# AI Video Production Studio
 
 A Windows workspace for making short AI videos with Claude Code. Everything installs **inside this folder** (nothing global). You generate clips in Google Flow, and Claude helps with research, scripts, voiceover, captions, editing, thumbnails, exports and publishing notes.
 
@@ -43,6 +43,73 @@ If anything fails, see "Troubleshooting" in `documentation/video-production-guid
 | 5 | `prompts/01` to `13` | One ready prompt per production stage |
 | 6 | `brand-kit/ai-disclosure-checklist.md` | What to do before you publish (AI labels, platform rules) |
 | 7 | `CLAUDE.md` | The rules Claude follows in this workspace (your preferences live here) |
+
+## End-to-end workflow (12 stages)
+Green boxes are done by Claude with the skill or tool named in them; orange boxes are manual steps by you. Each stage has a ready prompt in `prompts/` (file numbers in brackets).
+
+```mermaid
+flowchart TD
+  subgraph PLAN["PLAN"]
+    S1["1 Idea and research [01]<br/>/yt-viral · collect_viral_data.py"]
+    S2["2 Script [02]<br/>/yt-script"]
+    S3["3 Scene breakdown [03]<br/>shot table in references/"]
+    S1 --> S2 --> S3
+  end
+  subgraph MAKE["MAKE"]
+    S4["4 AI clips [04]<br/>Flow prompts from style-bible.md"]
+    S4M["Generate in Google Flow<br/>save to raw/EPxx/"]
+    S5["5 Voiceover [05]<br/>speak (Kokoro)"]
+    S6["6 Transcription [06]<br/>whisper: word timings, SRT"]
+    S7["7 Music and SFX [09]<br/>sfx (CC0 only)"]
+    S4 --> S4M --> S5 --> S6 --> S7
+  end
+  subgraph EDIT["EDIT"]
+    S8["8 Edit and compose [07, 08]<br/>hyperframes + /motion-design<br/>captions, overlays, end card"]
+    S9["9 Quality check [12]<br/>ffprobe · /watch"]
+    S8 --> S9
+  end
+  subgraph PUBLISH["PACKAGE AND PUBLISH"]
+    S10["10 Thumbnail [10]<br/>/yt-package + hyperframes still"]
+    S11["11 Title and metadata [11]<br/>/yt-package · /yt-seo · /yt-chapters"]
+    S12["12 Export [07]<br/>export-formats: 16:9, 9:16, 4:5"]
+    S13["Label as AI, upload by hand<br/>ai-disclosure-checklist.md"]
+    S10 --> S11 --> S12 --> S13
+  end
+  subgraph LEARN["LEARN"]
+    S14["Analytics review [13]<br/>/yt-retention · /yt-audit"]
+    S15["Next uploads<br/>/yt-plan · /yt-comment"]
+    S14 --> S15
+  end
+  S3 --> S4
+  S7 --> S8
+  S9 --> S10
+  S13 --> S14
+  S15 -.->|"next episode"| S1
+  LONG["Long video?<br/>/yt-shorts + cut-shorts"]
+  S9 -.-> LONG -.-> S12
+  classDef auto fill:#e6f4ea,stroke:#2e7d32,color:#1b1b1b
+  classDef manual fill:#fff3e0,stroke:#ef6c00,color:#1b1b1b
+  class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S14,S15,LONG auto
+  class S4M,S13 manual
+```
+
+Which skill or tool at which stage:
+
+| Stage | Skill or tool | Prompt | Result is saved in |
+|---|---|---|---|
+| 1 Idea and research | `/yt-viral`, `tools/collect_viral_data.py` | `prompts/01` | `references/EPxx_research.md` |
+| 2 Script | `/yt-script` (reads `brand-kit/voice.md`) | `prompts/02` | `references/EPxx_script.md` |
+| 3 Scene breakdown | Claude and the style bible | `prompts/03` | `references/EPxx_brief.md` |
+| 4 AI clips | Google Flow (manual), `references/flow-prompts/` | `prompts/04` | `raw/EPxx/`, `clip-log.csv` |
+| 5 Voiceover | `speak` | `prompts/05` | `projects/EPxx-slug/assets/voice/` |
+| 6 Transcription | `whisper` | `prompts/06` | `transcripts/` |
+| 7 Music and SFX | `sfx` | `prompts/09` | `assets/music/`, `assets/sfx/` |
+| 8 Edit and compose | `hyperframes` skills, `/motion-design` | `prompts/07`, `08` | `projects/EPxx-slug/renders/` |
+| 9 Quality check | `ffprobe`, `/watch` | `prompts/12` | `references/EPxx_qc.md` |
+| 10 Thumbnail | `/yt-package`, `hyperframes` | `prompts/10` | `exports/EPxx/thumbnails/` |
+| 11 Title and metadata | `/yt-package`, `/yt-seo`, `/yt-chapters` | `prompts/11` | `references/EPxx_metadata.md` |
+| 12 Export and publish | `export-formats`, the AI checklist (upload is manual) | `prompts/07` | `exports/EPxx/` |
+| Review | `/yt-retention`, `/yt-audit`, `/yt-plan`, `/yt-comment` | `prompts/13` | `references/EPxx_analytics/` |
 
 ## What goes where
 | Folder | Put here | Who fills it |
@@ -111,5 +178,7 @@ Run `. .\enable-local-tools.ps1` at the start of every new terminal you type in 
 - Label AI-generated content on every platform before publishing.
 - Back up `raw/`, `exports/`, `brand-kit/` and `references/` yourself; they are not in the repository and cannot be rebuilt.
 
-## Sources and licences
-Third-party skills in `skills/` keep their own licences and source notes: `watch` (bradautomates/claude-video, MIT), `motion-design` (LottieFiles/motion-design-skill, MIT) and the `yt-*` skills (jakeschincariol/youtube-agent-skill, MIT). See `skills/yt-agent-skill.SOURCE.txt` and `skills/yt-agent-skill.LICENSE` for the `yt-*` skills, and `SOURCE.txt` and `LICENSE` inside `skills/watch/` and `skills/motion-design/`.
+## Licence and credits
+- This repository's own files (scripts, prompts, templates, documentation, tools) are released under the MIT licence: see `LICENSE`.
+- Third-party skills in `skills/` keep their own licences: `watch` (bradautomates/claude-video, MIT), `motion-design` (LottieFiles/motion-design-skill, MIT) and the `yt-*` skills (jakeschincariol/youtube-agent-skill, MIT). Full credits, authors, licences and the list of tools the setup downloads are in `third-party-notices.md`.
+- Your own videos and channel content are yours; check the terms of the AI services you use (for example Google Flow) before publishing commercially.

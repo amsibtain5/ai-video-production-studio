@@ -17,7 +17,7 @@ Folder name: install the workspace in any folder (for example `D:\AI-Video`). Sc
 | File | What goes in | Suggested content |
 |---|---|---|
 | `brand-kit/voice.md` | Audience, narrator personality, spelling and language, the Kokoro voice, banned and favourite words, claims you will not make, format, two example lines | Run `speak --list`, listen to 2 or 3 voices, keep one. If you record yourself, delete the AI-narrator lines. |
-| `references/flow-prompts/style-bible.md` | Look (style, colours, lighting, camera), aspect ratio, clip length, characters, things to avoid, audio mood | One sentence per character, written once, in the same words every time |
+| `references/flow-prompts/style-bible.md` | Look (style, colours, lighting, camera), aspect ratio, clip length, characters, things to avoid, audio mood | One sentence per character, written once, in the same words every time. Pick your camera style with `references/flow-prompts/cinematography-guide.md` |
 | `CLAUDE.md` section "Google Flow clips" | The `Character reference images` and `Channel profile` lines | Names of your Flow @ reference images, niche, audience, voice |
 | `CLAUDE.md` section "How I like my videos edited" | Pacing, caption style, intro/outro, colour grade, export settings | Leave "not set" until you know your taste; Claude then uses the defaults |
 | `brand-kit/` | Logo, intro, outro, colours, fonts | Put the files here; mention them in `CLAUDE.md` |

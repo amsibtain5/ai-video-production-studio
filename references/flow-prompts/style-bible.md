@@ -6,7 +6,7 @@ Every `[FILL IN: ...]` is a placeholder. Fill the file in once, then paste the r
 - Overall style: [FILL IN: genre and mood, e.g. "cinematic, moody short stories" / "bright explainer" / "documentary"]
 - Colour palette: [FILL IN: 3 to 5 colours or words, e.g. "warm sunset oranges, deep teal shadows"]
 - Lighting: [FILL IN: e.g. "soft window light", "night, neon signs", "golden hour"]
-- Camera language: [FILL IN: e.g. "slow push-ins, low angles, shallow depth of field"]
+- Camera language: [FILL IN: e.g. "slow push-ins, low angles, shallow depth of field"; vocabulary in `cinematography-guide.md`]
 - Aspect ratio generated: [FILL IN: 9:16 for Shorts/TikTok/Reels, or 16:9 for widescreen]. Generate at the ratio you publish: cropping 9:16 out of a 16:9 clip throws away about two thirds of the picture.
 - Typical clip length: [FILL IN: 4, 6 or 8 seconds, depending on the Flow model]
 

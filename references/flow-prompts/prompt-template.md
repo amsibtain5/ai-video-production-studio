@@ -6,7 +6,7 @@ Copy, fill, paste into Flow. Keep sentences short and concrete.
 SUBJECT:   who/what is in the shot. For a character with reference images, name them with @ instead of describing the character again (e.g. "[Character] exactly as shown in @[name]_front, @[name]_three-quarter and @[name]_face")
 ACTION:    one clear action (what changes during the clip)
 SETTING:   where and when
-CAMERA:    shot size and movement (e.g. close-up, slow push-in)
+CAMERA:    shot size, angle and exactly ONE camera move (e.g. "low-angle close-up, slow push-in"); see cinematography-guide.md
 STYLE:     look and lighting from the style bible
 AUDIO:     dialogue (in quotes), sound effects, or "no music"
 AVOID:     things that must not appear
@@ -24,6 +24,7 @@ AVOID:     Text, logos, extra characters
 ```
 
 ## Tips
-- One action per clip; stitch clips in the edit instead of cramming a story into one.
+- One action and one camera move per clip; stitch clips in the edit instead of cramming a story into one.
+- Vary shot size and angle from shot to shot; the vocabulary and examples are in `cinematography-guide.md`.
 - Reuse the same character sentence word for word.
 - If a clip is almost right, change one thing and note it in the log.

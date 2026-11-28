@@ -2,7 +2,7 @@
 
 **Purpose:** write one Flow prompt per shot, keep characters consistent with reference images, and log every clip.
 **Stage:** 3 to 4 of 12 (prompts and generation). Claude writes the prompts; **you** run them in Flow (Claude cannot operate Flow).
-**Skills and tools:** `references/flow-prompts/prompt-template.md`, `style-bible.md`, `clip-log.csv`. No skill is required.
+**Skills and tools:** `references/flow-prompts/prompt-template.md`, `style-bible.md`, `cinematography-guide.md`, `clip-log.csv`. No skill is required.
 
 ## Inputs
 - Shot table in `references/{EPISODE}_brief.md`.
@@ -23,7 +23,7 @@ Rules:
 - One prompt per shot, 9:16, about 8 seconds. In SUBJECT define a recurring character ONLY through its @reference images ("[Character] exactly as shown in @a, @b and @c"), led by the view that matters for that shot. Keep the full description only in style-bible.md as the fallback.
 - STYLE line copied word for word from the style bible. AUDIO: ambient sound only, "no music, no speech" (narration and music are added in editing).
 - No readable text in the picture (write scribbles or leave it to an overlay). Crowds as silhouettes.
-- Say what changes during the clip (one action), the camera move, and the lighting.
+- Say what changes during the clip (one action), the camera (shot size, angle and exactly one move, using references/flow-prompts/cinematography-guide.md), and the lighting.
 - Add a Step 0 block with the reference-image prompts only if the character is new.
 - Append one row per shot to references/flow-prompts/clip-log.csv: date, episode, clip_file (raw/{EPISODE}/{EPISODE}_Sxx.mp4), shot, version 1, the full one-line prompt, 9:16, 8, model blank, verdict pending.
 Do not run anything in Flow. Tell me the order to generate: reference images first, then S01 to S{N}.
@@ -40,5 +40,5 @@ Check every clip in raw/{EPISODE}/ with ffprobe (width x height, fps, duration, 
 ```
 
 ## Check before moving on
-- [ ] Same character look in every Unit/character shot (compare the contact sheet).
+- [ ] Same character look in every shot that has the character (compare the contact sheet).
 - [ ] All clips have the same size and frame rate (a mix of fps causes judder).

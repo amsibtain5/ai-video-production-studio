@@ -5,6 +5,7 @@ Everything about generating clips in Google Flow, so results stay consistent and
 |---|---|
 | `style-bible.md` | One description of your channel's look and recurring characters. Paste its key lines into every prompt so clips match. |
 | `prompt-template.md` | A reusable structure for a single clip prompt. |
+| `cinematography-guide.md` | Camera angles, shot sizes, movements, lens, lighting and vertical-framing vocabulary for the `CAMERA:` line, with examples per story beat. |
 | `clip-log.csv` | One row per generated clip: prompt, settings, verdict, where it was used. Open in Excel. Starts empty (header only). |
 | `EPxx_prompts.md` | Created per episode by `prompts/04-ai-video-generation-prompts.md`: one ready-to-paste Flow prompt per shot. |
 

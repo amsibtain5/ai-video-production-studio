@@ -33,6 +33,9 @@ Do not use a real person's face, a logo you do not own, or text promising someth
 | Readable at feed size | text legible at about 320 px wide |
 | Contrast | text against a dark or blurred area, outline 8 to 12 px |
 | Faces/expressions | one clear face or subject; a fictional character is fine |
+| One focal point | a single subject, no clutter; the eye lands on the face or object, then the text |
+| Colour and type | at most 3 colours and 1 font family; strong contrast between subject and background |
+| YouTube overlays | keep the bottom-right corner clear (the duration badge covers it) |
 | Consistency | same fonts and accent color across episodes |
 | Honesty | the thumbnail shows something that is in the video |
 
