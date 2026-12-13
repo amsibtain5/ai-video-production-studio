@@ -28,9 +28,13 @@ Rules:
 - Name the reference images each shot needs (e.g. @[name]_front) and which one leads.
 - List continuity risks (props that must match across shots, lighting changes, location changes) and how a prompt will keep them consistent.
 - Total duration must equal the narration plan; say if it does not.
+- Clip chains (see brand-kit/script-architecture.md): for every CHAIN shot add END FRAME and START FRAME lines; the START FRAME repeats the previous END FRAME word for word, with the same @IDs. Max 3 clips per chain. Say how each is made in Flow: Extend the previous clip, or upload its last frame as the first frame
+  (extract it with: ffmpeg -sseof -0.1 -i raw\{EPISODE}\{EPISODE}_Sxx.mp4 -frames:v 1 projects\{EPISODE}-slug\frames\Sxx_last.png; never write into raw\).
+  In the edit: drop the duplicated frame at each seam, and add a 2-4 frame dissolve only if light or colour jumps.
 Write it into references/{EPISODE}_brief.md section 3. Do not generate prompts yet.
 ```
 
 ## Check before moving on
 - [ ] Shot count = beat count; every shot has a file name that matches the convention `{EPISODE}_Sxx.mp4`.
 - [ ] No shot needs two actions or readable text.
+- [ ] Every chained shot's START FRAME matches the previous END FRAME; no chain longer than 3 clips.

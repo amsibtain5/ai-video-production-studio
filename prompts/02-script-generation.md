@@ -7,6 +7,7 @@
 ## Inputs
 - The chosen idea from `references/{EPISODE}_research.md`.
 - `brand-kit/voice.md` (narrator rules: US English, short sentences, 24 words per beat or fewer).
+- `brand-kit/script-architecture.md` (tag every beat [HOW]/[WHY]/[WOW], hook rules, open loops with payoffs; end with a beat map, loop table and a Cast & recurring sets table using IDs from `brand-kit/characters/README.md`; tag shots `@ID`).
 - Target length (default about 55 to 60 seconds, 8 beats of about 8 seconds).
 
 ## Outputs

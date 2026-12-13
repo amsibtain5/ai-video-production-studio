@@ -12,14 +12,17 @@ Naming: clip `raw/EPxx/EPxx_Sxx.mp4` (alternate `_alt2`), final `exports/EPxx/EP
 
 ## Channel profile (fill in once per channel; see documentation/new-channel-setup.md)
 - Niche `[FILL IN]`, audience `[FILL IN]`, narrator voice `[FILL IN: Kokoro voice, see brand-kit/voice.md]`, look `[FILL IN: references/flow-prompts/style-bible.md]`.
-- Characters `[FILL IN: @name_front, @name_three-quarter, @name_face]`: define a character in prompts only by its @ images in the SUBJECT line. Sample: `examples/`.
+- Characters and recurring sets: register them in `brand-kit/characters/README.md` (C01… people, SET01… places; image prompts in `reference-prompts.md`); each script lists them in its Cast & recurring sets table and tags shots `@ID`; Flow prompts use their @ images in the SUBJECT line. Sample: `examples/`.
 
 ## Rules for every edit
 1. **Never modify `raw/`.** Write new files with a suffix or version.
 2. **Ask before downloading** any file, and before deleting anything.
 3. **Audio must be CC0 / public domain** (`sfx` enforces it); log sources in `assets/attributions.md`.
-4. Generate Flow clips natively at the publish ratio (9:16); never crop 9:16 from 16:9. Label AI content before publishing (`brand-kit/ai-disclosure-checklist.md`).
-5. After producing a video, check it (duration, a frame or loudness check) before saying it is done. Skills write only; I upload.
+4. Generate Flow clips natively at the publish ratio (16:9 for main videos, 9:16 for Shorts); never crop one from the other. Label AI content before publishing (`brand-kit/ai-disclosure-checklist.md`).
+5. **Follow `brand-kit/monetization-guardrails.md` (owner's rules, take priority) and `brand-kit/content-policy.md`** at every stage: licensed footage, fonts, music and graphics only; honest titles and thumbnails; AI disclosure at upload; original researched scripts. Log every external file in `assets/attributions.md`.
+6. **Write every script to `brand-kit/script-architecture.md`**: each beat tagged [HOW]/[WHY]/[WOW], hook rules, open loops all paid off (beat map + loop table at the end of the script).
+7. **Audit every episode with `brand-kit/compliance-audit-checklist.md`**: after the script is approved, again before the final render (shot table + assets), and on the upload metadata. Save to `references/EPxx_audit.md`; no render or upload while any item is FAIL.
+8. After producing a video, check it (duration, a frame or loudness check) before saying it is done. Skills write only; I upload.
 
 ## Token economy
 - Answer in at most 5 lines unless I ask for detail. No preamble, no recap of what you just did.

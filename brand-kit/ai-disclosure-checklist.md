@@ -23,7 +23,7 @@ Your clips come from Google Flow (AI-generated video). Platforms expect that to 
 ## At upload (label AI content)
 | Platform | What to do |
 |---|---|
-| YouTube / Shorts | In the upload details, answer the **altered or synthetic content** question truthfully when the video shows realistic-looking people, places or events that are AI-made. |
+| YouTube / Shorts | In the upload details, answer the **altered or synthetic content** question truthfully: set **Altered or synthetic content = Yes** for every video with realistic AI footage (people, places or events a viewer could mistake for real) or an AI voice presented as narration. See `brand-kit/content-policy.md` §1 and `brand-kit/compliance-audit-checklist.md` §3. |
 | TikTok | Turn on the **AI-generated content** label in the post settings. |
 | Instagram / Facebook | Use the **AI info / AI label** option when posting; Meta may also add a label automatically. |
 
