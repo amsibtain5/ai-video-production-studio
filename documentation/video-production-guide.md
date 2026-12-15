@@ -615,6 +615,7 @@ Run `prompts/12-video-quality-check.md` on every export; it writes `references/E
 ## 3.2 Script optimization
 - **Opening hook:** the first 2 seconds must show or ask something. Write five hooks, score them (`hookscore.py`), keep two. Story hooks score low on that tool by design, so also ask which one opens the strongest question.
 - **No unnecessary introductions:** no channel intro, no "before we start". Start inside the story.
+- **Default intro/outro (used until you set your own in `CLAUDE.md`):** no logo sting before the hook; the channel or episode title card overlays a shot once the hook has landed (about 0:30–0:40); the outro is a short end-screen card of 5–20 s (logo, one "watch next" frame, a subscribe circle) that YouTube's end-screen elements sit on, with one spoken closing line at most.
 - **Curiosity gaps:** open a question in beat 1 and answer it at the payoff, not before.
 - **Story progression:** a turn by beat 2, rising stakes, the payoff in the last third, one memorable closing line.
 - **Pattern interrupts:** change picture or sound at every beat; a new place or an unexpected action. Do not let two beats feel the same.

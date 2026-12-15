@@ -2,7 +2,7 @@
 
 Channel-wide IDs for anything that must look the same across shots and episodes. Scripts list the ones they use in their **Cast & recurring sets** table (`brand-kit/script-architecture.md`) and tag shots with `@ID`. Flow prompts attach the reference image in the SUBJECT line.
 
-**Your step:** generate the images in Google Flow with the prompts in `reference-prompts.md`, one sheet for each row marked "Yes", and save it here as `<ID>_<name>.png` (16:9, plain background for people; one wide establishing view for sets). Reuse an ID before adding a new one.
+**Your step:** generate the images in Google Flow with the prompts in `reference-prompts.md`, one sheet for each row marked "Yes", and save it here as `<ID>_<name>.png` or `.jpg` (16:9, plain background for people; one wide establishing view for sets). Reuse an ID before adding a new one.
 
 **Rules** (`brand-kit/monetization-guardrails.md`): every person is fictional and generic unless the channel has its own defined main character; no real people or lookalikes, no logos, company uniforms, badges or brand names; people appear only when the shot needs them.
 
