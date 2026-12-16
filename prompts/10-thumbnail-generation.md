@@ -6,10 +6,10 @@
 
 ## Inputs
 - The video clips or final video, plus the title candidates.
-- Brand elements in `brand-kit/` and the AI label rule (add a small "AI STORY" tag).
+- Brand elements in `brand-kit/` (thumbnail style in `brand-kit/voice.md`). An "AI" tag on the thumbnail is optional; disclosure is done at upload ("Altered or synthetic content").
 
 ## Outputs
-- `exports/{EPISODE}/thumbnails/{EPISODE}_thumb_16x9.jpg` (1280x720, under 2 MB) and `{EPISODE}_thumb_9x16.jpg` (1080x1920).
+- 3 to 4 options in `exports/{EPISODE}/thumbnails/` named `{EPISODE}_thumb_<ID>_<slug>.png` (1280x720, under 2 MB, checked at feed size), plus `{EPISODE}_thumb_9x16.jpg` (1080x1920) for Shorts if needed. Pick a main one and a Test & compare set of 3, recorded in `exports/{EPISODE}/{EPISODE}_upload_package.md`.
 - Title and thumbnail text recorded in `references/episode-log.csv`.
 
 ## Prompt

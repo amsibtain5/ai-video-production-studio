@@ -8,7 +8,7 @@ Windows workspace for AI-generated short videos. Everything is installed **local
 
 ## Folders (each has a README.md)
 `raw/EPxx/` original clips (read-only) · `references/` scripts, research, `flow-prompts/` · `brand-kit/` voice.md, logos, AI checklist · `assets/` music, sfx, images, fonts · `projects/EPxx-slug/` HyperFrames project · `exports/EPxx/` finals and thumbnails · `transcripts/` Whisper · `b-rolls/`, `inspirations/` · `skills/` local skills · `scripts/ tools/ templates/ prompts/ documentation/` framework · `.tools/ .venv/` installed tools, don't touch.
-Naming: clip `raw/EPxx/EPxx_Sxx.mp4` (alternate `_alt2`), final `exports/EPxx/EPxx_final_{vertical_9x16,youtube_16x9,feed_4x5}.mp4` (`_v2` for a new version).
+Naming: clip `raw/EPxx/EPxx_Sxx.mp4` (alternate `_alt2`), final `exports/EPxx/EPxx_final_{vertical_9x16,youtube_16x9,feed_4x5}.mp4` (`_v2` for a new version). Thumbnails always go in `exports/EPxx/thumbnails/` as `EPxx_thumb_<ID>_<slug>.png` (1280×720, under 2 MB), never loose in `exports/EPxx/`.
 
 ## Channel profile (fill in once per channel; see documentation/new-channel-setup.md)
 - Niche `[FILL IN]`, audience `[FILL IN]`, narrator voice `[FILL IN: Kokoro voice, see brand-kit/voice.md]`, look `[FILL IN: references/flow-prompts/style-bible.md]`.
