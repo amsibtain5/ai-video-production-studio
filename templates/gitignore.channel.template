@@ -1,0 +1,87 @@
+# .gitignore for the AI video workspace.
+# Rule (channel repo): holds the framework PLUS episode text, graphics source and thumbnails.
+# It does NOT hold installed tools, video, audio, renders, logs or anything that names this
+# computer. The framework-only version is templates/gitignore.template.
+
+# --- Installed tools and caches (scripts/setup-video-production.ps1 rebuilds them) ---
+.tools/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+**/.hyperframes/
+**/.transcode-cache/
+**/.waveform-cache/
+
+# --- Local-only: logs and reports contain this machine's paths and user name ---
+logs/
+*.log
+
+# --- Claude Code: skill links point at local absolute paths and are rebuilt by setup ---
+.claude/skills/
+.claude/settings.local.json
+
+# --- Secrets: never commit these ---
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# --- Generated and personal media (large; back it up separately, see the guide) ---
+raw/*
+!raw/README.md
+b-rolls/*
+!b-rolls/README.md
+inspirations/*
+!inspirations/README.md
+assets/*/*
+!assets/*/README.md
+
+# --- Channel repo: keep episode text, graphics source and thumbnails (video/audio stay out, see below) ---
+# exports: only the upload package (.md) and thumbnails/ of each episode
+exports/*
+!exports/README.md
+!exports/EP[0-9]*/
+exports/EP[0-9]*/*
+!exports/EP[0-9]*/*.md
+!exports/EP[0-9]*/thumbnails/
+# projects: the HyperFrames source (index.html, compositions, fonts, images, build scripts, timing CSV)
+projects/*
+!projects/README.md
+!projects/EP[0-9]*/
+projects/EP[0-9]*/renders/
+projects/EP[0-9]*/assets/video/
+projects/EP[0-9]*/audio/narration/tmp/
+# transcripts: Whisper text files (small)
+transcripts/*
+!transcripts/README.md
+!transcripts/EP[0-9]*/
+# assets: open-licence fonts and channel images
+!assets/fonts/*/
+!assets/images/*
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.zip
+*.ogg
+*.ogx
+
+# --- Episode content: tracked in this channel repo (scripts, briefs, audits, prompts, end frames). ---
+# (The framework template ignores these; see templates/gitignore.template.)
+
+# --- Older files that the scripts/ folder replaces ---
+setup.ps1
+*.docx
+niche-research.md
+
+# --- Operating system and editor files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

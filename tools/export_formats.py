@@ -4,14 +4,16 @@
   export-formats <video> [--srt subs.srt] [--targets youtube,vertical,feed]
                          [--fit blur|crop] [--caption-style bold|yellow]
                          [--name NAME] [--out-dir DIR] [--no-loudnorm] [--crf 20]
+                         [--youtube-res 1440|1080|2160] [--sharpen 0.25]
 
 Targets (default: all three)
-  youtube   1920x1080  16:9   YouTube long-form
+  youtube   2560x1440  16:9   YouTube long-form (default 1440p: YouTube streams it with a better codec)
   vertical  1080x1920   9:16  YouTube Shorts, TikTok, Instagram Reels, Facebook Reels
   feed      1080x1350   4:5   Facebook / Instagram feed
 
 --fit blur  (default) keeps the whole picture and fills the gaps with a blurred copy.
 --fit crop  fills the frame by cropping the sides (loses edges).
+--sharpen    light contrast-adaptive sharpening (ffmpeg cas) after a lanczos upscale, before captions; 0 = off.
 Audio is loudness-normalised to -14 LUFS / -1.5 dBTP (two-pass) so volume is consistent.
 Captions (--srt) are burned in, placed above the app UI on vertical formats.
 Output: exports/<name>/<name>_<format>.mp4
@@ -26,10 +28,12 @@ if hasattr(sys.stdout, "reconfigure"):
 
 TARGETS = {
     # fs = caption font size in output pixels, mv = distance from the bottom edge in pixels
-    "youtube": dict(w=1920, h=1080, tag="youtube_16x9", fs=56, mv=70, note="YouTube long-form"),
+    "youtube": dict(w=2560, h=1440, tag="youtube_16x9", fs=75, mv=93, note="YouTube long-form"),
     "vertical": dict(w=1080, h=1920, tag="vertical_9x16", fs=66, mv=420, note="Shorts / TikTok / Reels"),
     "feed": dict(w=1080, h=1350, tag="feed_4x5", fs=58, mv=180, note="Facebook / Instagram feed"),
 }
+CLEAN_META = ["-map_metadata", "-1", "-map_chapters", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact",
+              "-flags:a", "+bitexact", "-bsf:v", "filter_units=remove_types=6"]
 STYLES = {  # libass colours are &HAABBGGRR
     "bold": "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000",
     "yellow": "PrimaryColour=&H0000FFFF,OutlineColour=&H00000000",
@@ -77,16 +81,18 @@ def audio_filter(m):
     return base + ",aresample=48000"
 
 
-def video_chain(src_w, src_h, t, fit, srt, style):
+def video_chain(src_w, src_h, t, fit, srt, style, sharpen=0.0):
     w, h = t["w"], t["h"]
     same = abs(src_w / src_h - w / h) < 0.01
     if same or fit == "crop":
         mode = "scale" if same else "crop"
-        chain = (f"[0:v]scale={w}:{h},setsar=1[v0]" if same else
+        chain = (f"[0:v]scale={w}:{h}:flags=lanczos,setsar=1[v0]" if same else
                  f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1[v0]")
     else:
         chain = (f"[0:v]split=2[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=30:6[bg];"
                  f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0]")
+    if sharpen > 0:
+        chain = chain[:-len("[v0]")] + f",cas=strength={sharpen}[v0]"
     if srt:
         # libass sizes SRT styles on a 288-unit-high canvas, so convert pixel values to those units
         u = lambda px: round(px * 288 / h, 2)
@@ -109,6 +115,8 @@ def main():
     ap.add_argument("--out-dir")
     ap.add_argument("--no-loudnorm", action="store_true")
     ap.add_argument("--crf", type=int, default=20)
+    ap.add_argument("--youtube-res", type=int, choices=[1080, 1440, 2160], default=1440)
+    ap.add_argument("--sharpen", type=float, default=0.25, help="cas strength 0-1 (0 = off)")
     a = ap.parse_args()
 
     src = Path(a.video).resolve()
@@ -117,6 +125,8 @@ def main():
     srt = Path(a.srt).resolve() if a.srt else None
     if srt and not srt.exists():
         sys.exit(f"subtitle file not found: {srt}")
+    yh = a.youtube_res
+    TARGETS["youtube"].update(w=yh * 16 // 9, h=yh, fs=round(56 * yh / 1080), mv=round(70 * yh / 1080))
     targets = [x.strip() for x in a.targets.split(",") if x.strip()]
     bad = [x for x in targets if x not in TARGETS]
     if bad:
@@ -141,10 +151,11 @@ def main():
             t = TARGETS[key]
             out = out_dir / f"{name}_{t['tag']}.mp4"
             cmd = [exe("ffmpeg"), "-y", "-loglevel", "error", "-i", str(src),
-                   "-filter_complex", video_chain(sw, sh, t, a.fit, bool(srt), a.caption_style), "-map", "[v]"]
+                   "-filter_complex", video_chain(sw, sh, t, a.fit, bool(srt), a.caption_style, a.sharpen), "-map", "[v]"]
             if has_audio:
                 cmd += ["-map", "0:a:0", "-af", af] if af else ["-map", "0:a:0"]
                 cmd += ["-c:a", "aac", "-b:a", "192k"]
+            cmd += CLEAN_META  # strip tool/encoder tags (renderer, Lavf, x264 SEI); AI disclosure is done at upload, not here
             cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(a.crf), "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(out)]
             r = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace")

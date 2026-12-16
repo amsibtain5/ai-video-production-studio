@@ -53,6 +53,8 @@ assets/*/*
 *.zip
 
 # --- Episode content (yours, not the framework). Remove a line to track that file. ---
+# A channel repo that should also keep episode text, graphics source and thumbnails (no video or audio):
+# copy templates/gitignore.channel.template to .gitignore instead.
 references/EP[0-9]*
 references/episode-log.csv
 references/flow-prompts/EP[0-9]*

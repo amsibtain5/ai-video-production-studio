@@ -303,6 +303,17 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 - **Inputs:** title candidates, thumbnail text. **Outputs:** ranked titles with issues, a thumbnail brief.
 - **Invoke:** `/yt-package` or `python title.py --title "..." --thumb "THREE WORDS"` / `python title.py titles.txt`.
 - **Example:** "Write ten titles for EP02, lint them, keep two with thumbnail briefs."
+- **Thumbnail files:**
+  - 1280×720 PNG, under 2 MB, saved in `exports/EPxx/thumbnails/`.
+  - Make 3 to 4 options that differ clearly (words, image, colour), and check each at feed size (320 px).
+  - Use only open-licence fonts from `assets/fonts/` (log any new font in `assets/attributions.md`). A thin dark outline plus a soft shadow reads more cleanly than a thick black outline.
+  - At upload, set the main thumbnail, then run YouTube Studio "Test & compare" with the best 3 and let watch time pick the winner. Record the chosen style in `brand-kit/voice.md`.
+  - **Test & compare steps (desktop Studio):**
+    1. On the Details page, go to Thumbnail → **Test & compare**, add up to 3 images (the safest first) → **Done**.
+    2. The test starts when the video is Public and runs for up to 2 weeks.
+    3. YouTube judges by **watch time share** and applies the winner (Winner / Preferred / No preference; with no preference the first image stays).
+    4. Don't edit the thumbnails or the title during the test.
+    5. Record the result in the episode audit.
 
 **`yt-seo`** — description (the first two lines carry the search words), honest tags, the three queries the video should win. **When:** stage 11. **Invoke:** `/yt-seo write the description for EP02`. Most useful for evergreen long-form; for Shorts the feed matters more than search.
 
@@ -345,7 +356,7 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 |---|---|---|
 | `speak` | Local AI voice (Kokoro) | `speak "Line." --voice af_heart -o out.wav` (`speak --list` for voices) |
 | `sfx` | Search/download CC0 SFX and music (Openverse) | `sfx search whoosh`, `sfx get 1`, `sfx search chill --music` |
-| `export-formats` | One master to 16:9, 9:16 and 4:5 with loudness matched | `export-formats master.mp4 --out-dir exports\EP02 --name EP02_final` |
+| `export-formats` | One master to 16:9 (1440p by default, lanczos + light `cas` sharpening; `--youtube-res 1080` or `2160`, `--sharpen 0` to turn it off), 9:16 and 4:5 with loudness matched. Strips all tool/encoder metadata from every output. | `export-formats master.mp4 --out-dir exports\EP02 --name EP02_final` |
 | `cut-shorts` | Cut vertical Shorts from a long video | `cut-shorts long.mp4 --clips "01:10-01:55@left" --srt full.srt` |
 | `watch`, `watch-setup` | The `watch` skill and its status | see above |
 | `yt-dlp` | yt-dlp with the local Node as JS runtime | `yt-dlp --version` |

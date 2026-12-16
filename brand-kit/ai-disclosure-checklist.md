@@ -37,3 +37,8 @@ Google marks Veo output with an invisible SynthID watermark and platforms read c
 ## After publishing
 - [ ] Add the video to the episode log, keep the master and `raw/` clips backed up.
 - [ ] Note retention data for `/yt-retention` once you have enough views.
+
+## File metadata vs. disclosure
+- Final exports have tool and encoder metadata stripped (renderer, encoder and x264 tags). That's file hygiene and privacy, not hiding anything.
+- It never replaces the disclosure: always set **Altered or synthetic content: Yes** in YouTube Studio when the video has realistic AI scenes or an AI voice.
+- Never try to remove or degrade SynthID or any other in-picture AI watermark.
