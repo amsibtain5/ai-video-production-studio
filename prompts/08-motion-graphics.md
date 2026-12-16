@@ -33,7 +33,7 @@ After editing: npx hyperframes check --json (zero errors, weigh warnings), then 
 ## Rules
 | Topic | Rule |
 |---|---|
-| Safe area (1080x1920) | Nothing in the top 288 px; nothing below y 1248; right limit x 780 between y 840 and 1248 |
+| Safe area (1080x1920 layout units; Shorts render at 1440x2560, scale x1.333) | Nothing in the top 288 px; nothing below y 1248; right limit x 780 between y 840 and 1248 |
 | Caption length | 4 to 6 words per phrase; one phrase visible at a time |
 | Motion | Arrive slow, leave clean; no looping pulses; a landed title stays still |
 | Sound | Visual events can carry a short SFX; see prompt 09 |

@@ -4,11 +4,11 @@
   export-formats <video> [--srt subs.srt] [--targets youtube,vertical,feed]
                          [--fit blur|crop] [--caption-style bold|yellow]
                          [--name NAME] [--out-dir DIR] [--no-loudnorm] [--crf 20]
-                         [--youtube-res 1440|1080|2160] [--sharpen 0.25]
+                         [--youtube-res 1440|1080|2160] [--vertical-res 2560|1920] [--sharpen 0.25]
 
 Targets (default: all three)
   youtube   2560x1440  16:9   YouTube long-form (default 1440p: YouTube streams it with a better codec)
-  vertical  1080x1920   9:16  YouTube Shorts, TikTok, Instagram Reels, Facebook Reels
+  vertical  1440x2560   9:16  YouTube Shorts, TikTok, Instagram Reels, Facebook Reels (default 1440p; --vertical-res 1920 for 1080x1920)
   feed      1080x1350   4:5   Facebook / Instagram feed
 
 --fit blur  (default) keeps the whole picture and fills the gaps with a blurred copy.
@@ -29,7 +29,7 @@ if hasattr(sys.stdout, "reconfigure"):
 TARGETS = {
     # fs = caption font size in output pixels, mv = distance from the bottom edge in pixels
     "youtube": dict(w=2560, h=1440, tag="youtube_16x9", fs=75, mv=93, note="YouTube long-form"),
-    "vertical": dict(w=1080, h=1920, tag="vertical_9x16", fs=66, mv=420, note="Shorts / TikTok / Reels"),
+    "vertical": dict(w=1440, h=2560, tag="vertical_9x16", fs=88, mv=560, note="Shorts / TikTok / Reels"),
     "feed": dict(w=1080, h=1350, tag="feed_4x5", fs=58, mv=180, note="Facebook / Instagram feed"),
 }
 CLEAN_META = ["-map_metadata", "-1", "-map_chapters", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact",
@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--crf", type=int, default=20)
     ap.add_argument("--youtube-res", type=int, choices=[1080, 1440, 2160], default=1440)
     ap.add_argument("--sharpen", type=float, default=0.25, help="cas strength 0-1 (0 = off)")
+    ap.add_argument("--vertical-res", type=int, choices=[1920, 2560], default=2560)
     a = ap.parse_args()
 
     src = Path(a.video).resolve()
@@ -127,6 +128,8 @@ def main():
         sys.exit(f"subtitle file not found: {srt}")
     yh = a.youtube_res
     TARGETS["youtube"].update(w=yh * 16 // 9, h=yh, fs=round(56 * yh / 1080), mv=round(70 * yh / 1080))
+    vh = a.vertical_res
+    TARGETS["vertical"].update(w=vh * 9 // 16, h=vh, fs=round(66 * vh / 1920), mv=round(420 * vh / 1920))
     targets = [x.strip() for x in a.targets.split(",") if x.strip()]
     bad = [x for x in targets if x not in TARGETS]
     if bad:

@@ -18,7 +18,7 @@ Verify first: list the files in exports/{EPISODE}/ and ask which version to chec
 
 For each file run and tabulate:
 1. ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels:format=duration,size -of json <file>
-   Expect: vertical 1080x1920 / youtube 1920x1080 / feed 1080x1350; fps 24 (or the project fps); AAC audio 48 kHz; duration = planned length within 0.1 s; one video and one audio stream.
+   Expect: vertical 1440x2560 / youtube 2560x1440 (1440p finals) / feed 1080x1350; no tool or encoder tags in ffprobe; fps 24 (or the project fps); AAC audio 48 kHz; duration = planned length within 0.1 s; one video and one audio stream.
 2. Black frames or gaps: ffmpeg -hide_banner -nostats -i <file> -vf blackdetect=d=0.1:pix_th=0.10 -an -f null -   (the planned dip-to-dark cuts last 0.125 s; report anything longer)
 3. Silence gaps: ffmpeg -hide_banner -nostats -i <file> -af silencedetect=noise=-45dB:d=0.7 -vn -f null -   (long silence inside narration is a problem)
 4. Loudness and clipping: ffmpeg -hide_banner -nostats -i <file> -vn -af ebur128=peak=true -f null -   (integrated about -14 LUFS, peak below -1 dBFS)

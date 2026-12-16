@@ -314,6 +314,16 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
     3. YouTube judges by **watch time share** and applies the winner (Winner / Preferred / No preference; with no preference the first image stays).
     4. Don't edit the thumbnails or the title during the test.
     5. Record the result in the episode audit.
+- **Shorts from a long episode** (`/yt-shorts`):
+  1. Pick 2–3 self-contained 30–55 s moments from the transcript, and write a new first line plus a loop ending.
+  2. Write 9:16 Flow prompts and generate the clips natively at 9:16, 8 s each. Never crop from 16:9.
+  3. Narrate at a slightly faster speed than the long video, then time the words with Whisper (`--word_timestamps True`).
+  4. Build at **1440×2560**: vertical motion graphics in a 1080×1920 viewBox, shown at 1440×2560.
+     - Captions: 1–3 words, key words in an accent colour, at about 61% of the height.
+     - Keep everything clear of the bottom 20% and the right-side buttons.
+     - A 2 s hook box at the top.
+  5. Do the final encode with metadata stripped, then check length, loudness and frames.
+  6. At upload, set **Related video** to the long episode, mark Altered content, and post them 2–3 days apart after the long video. Short description: hook line, one source link, 3 hashtags; no credits (CC0 needs none).
 
 **`yt-seo`** — description (the first two lines carry the search words), honest tags, the three queries the video should win. **When:** stage 11. **Invoke:** `/yt-seo write the description for EP02`. Most useful for evergreen long-form; for Shorts the feed matters more than search.
 
@@ -356,7 +366,7 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 |---|---|---|
 | `speak` | Local AI voice (Kokoro) | `speak "Line." --voice af_heart -o out.wav` (`speak --list` for voices) |
 | `sfx` | Search/download CC0 SFX and music (Openverse) | `sfx search whoosh`, `sfx get 1`, `sfx search chill --music` |
-| `export-formats` | One master to 16:9 (1440p by default, lanczos + light `cas` sharpening; `--youtube-res 1080` or `2160`, `--sharpen 0` to turn it off), 9:16 and 4:5 with loudness matched. Strips all tool/encoder metadata from every output. | `export-formats master.mp4 --out-dir exports\EP02 --name EP02_final` |
+| `export-formats` | One master to 16:9 (1440p by default, lanczos + light `cas` sharpening; `--youtube-res 1080` or `2160`, `--sharpen 0` to turn it off), 9:16 (1440x2560 by default, `--vertical-res 1920` for 1080x1920) and 4:5 with loudness matched. Strips all tool/encoder metadata from every output. | `export-formats master.mp4 --out-dir exports\EP02 --name EP02_final` |
 | `cut-shorts` | Cut vertical Shorts from a long video | `cut-shorts long.mp4 --clips "01:10-01:55@left" --srt full.srt` |
 | `watch`, `watch-setup` | The `watch` skill and its status | see above |
 | `yt-dlp` | yt-dlp with the local Node as JS runtime | `yt-dlp --version` |

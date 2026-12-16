@@ -32,6 +32,8 @@ Save to references/{EPISODE}_metadata.md and update references/episode-log.csv. 
 ## Optimisation rules
 - Packaging must not mislead: the thumbnail, title and first 5 seconds must agree.
 - Shorts are found mainly by the feed, so title and hook matter more than tags; long-form evergreen videos benefit from search wording.
+- Credits: CC0 music and sound effects, and Pixabay footage, need no credit by licence. Long-form: keep Sources and Credits in the description anyway (trust, originality evidence). Shorts: description is the hook line plus "full story in the linked video", one source link, 3 hashtags; no credits. AI disclosure is the Studio "Altered content" setting on every upload, not a description line.
+- Shorts titles: 45 characters or fewer, different words from the long video title; set Related video to the long episode.
 - Avoid keyword stuffing, repeated tags and unrelated hashtags (against YouTube's terms).
 
 ## Check before moving on
