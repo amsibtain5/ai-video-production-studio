@@ -36,6 +36,8 @@ Save to references/{EPISODE}_metadata.md and update references/episode-log.csv. 
 - Shorts titles: 45 characters or fewer, different words from the long video title; set Related video to the long episode.
 - Avoid keyword stuffing, repeated tags and unrelated hashtags (against YouTube's terms).
 
+Studio settings at upload (Details, video elements, schedule, after publishing): `documentation/upload-checklist.md`.
+
 ## Check before moving on
 - [ ] Title length 60 or fewer; description's first two lines carry the search words.
 - [ ] AI disclosure answered and recorded.

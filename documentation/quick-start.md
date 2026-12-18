@@ -87,7 +87,7 @@ Expect 1080x1920, 24 fps, duration equal to the plan, `aac` audio.
 - `EP02_final_youtube_16x9.mp4`, `EP02_final_feed_4x5.mp4`
 - `thumbnails/EP02_thumb_16x9.jpg`, `EP02_thumb_9x16.jpg`
 
-Before you post: label the video as AI-generated on every platform (`brand-kit/ai-disclosure-checklist.md`). Upload is manual. After a few days, export the analytics and use `prompts/13-youtube-analytics-review.md`.
+Before you post: label the video as AI-generated on every platform (`brand-kit/ai-disclosure-checklist.md`). Upload is manual. After a few days, export the analytics and use `prompts/13-youtube-analytics-review.md`. Studio settings step by step: `documentation/upload-checklist.md`.
 
 ## New machine
 ```powershell
