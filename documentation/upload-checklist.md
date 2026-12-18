@@ -2,6 +2,9 @@
 
 Generic settings learned on the first upload (2026-12-18). The episode's own values live in `exports/EPxx/EPxx_upload_package.md`. Skills write; the owner uploads.
 
+## Once per channel
+- Video watermark: Studio → Customization → Branding → Video watermark. A 150×150 PNG (under 1 MB) made from the profile logo; display time Entire video. It is a subscribe button on desktop and TV; it does not affect recommendations.
+
 ## Before upload
 - Upload from a **laptop in YouTube Studio (desktop browser)**. The upload device has no effect on reach, and only desktop Studio has Test & compare, chapters, end screens and every Details field.
 - File: the final 1440p export (metadata stripped). Thumbnails: 1280×720, **under 2 MB**. Images generated elsewhere (e.g. ChatGPT) are often larger: resize them, check any map or label for accuracy, and log them in `assets/attributions.md`.
