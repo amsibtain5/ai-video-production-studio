@@ -47,6 +47,7 @@ Choose one narrator type and delete the other:
 - **Structure:** [FILL IN: e.g. "hook in the first two seconds, a turn by shot 2, payoff by shot 7, one ask at the end"]
 - **Always on:** [FILL IN: e.g. "burned-in captions, an AI-generated badge, an end card"]
 - **Thumbnail and title** are written as a pair (`/yt-package`).
+- **Thumbnail testing:** keep one main thumbnail and add 2 options in YouTube "Test & compare" that look clearly different (for example a map, a face, a split scene). Generate base images with no text, add the text locally in an OFL font, and lint each pair with `title.py`. A face must be a fictional figure who appears in the video, never a real person; maps come from licensed data, never AI-drawn.
 
 ## Examples
 **Good** (write 1 to 2 lines you like, in the voice above):

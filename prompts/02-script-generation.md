@@ -28,6 +28,8 @@ Rules:
 - A turn by beat 2, the payoff by beat {N-1}, a single ask at the end. No channel intro, no "before we start".
 - Never invent statistics or sources; story numbers are fiction and must be labelled as such.
 - Mark every beat with [ON SCREEN: ...].
+- Apply brand-kit/explainer-playbook.md and tick its checklist under the beat map.
+- End with a Sound design section: the SFX palette (have / get) and a cue sheet per key beat, following the sound-design line in CLAUDE.md.
 Save to references/{EPISODE}_script.md. Count the narration words with a command and report the runtime at 150 words per minute.
 End with: ship it, or change it?
 ```

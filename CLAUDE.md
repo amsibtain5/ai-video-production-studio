@@ -35,4 +35,5 @@ Naming: clip `raw/EPxx/EPxx_Sxx.mp4` (alternate `_alt2`), final `exports/EPxx/EP
 
 ## How I like my videos edited
 Subtitles burned in (bold white, black outline, bottom-centre, from Whisper SRT) · chill CC0 music, low volume, fades, ducks under speech · whoosh at the start · copy the video stream when only audio changes, else CRF ~20 · output to a new clearly named file.
+Sound design (chosen 2026-12-20): a full CC0 SFX layer, not just one whoosh. Deep whoosh on section/Part changes, light swoosh on motion-graphic moves, soft pops/clicks on labels, icons and counters, a short riser plus low impact on each big number or reveal, and quiet water/ambient beds that match the subject. SFX at least 12 dB under the voice, never two whooshes within 2 s, nothing loud on the key word; no comic sounds (record scratch, alarm). Each script carries a cue sheet.
 Not set yet (ask me, then record here): pacing, caption style, intro/outro, colour grade, export settings, aspect ratios.

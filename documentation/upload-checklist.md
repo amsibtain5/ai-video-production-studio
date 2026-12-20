@@ -10,7 +10,7 @@ Generic settings learned on the first upload (2026-12-18). The episode's own val
 - File: the final 1440p export (metadata stripped). Thumbnails: 1280×720, **under 2 MB**. Images generated elsewhere (e.g. ChatGPT) are often larger: resize them, check any map or label for accuracy, and log them in `assets/attributions.md`.
 
 ## Details
-- Title, description (with chapters, sources, credits, hashtags), thumbnail or **Test & compare** (up to 3, same words if testing the picture only).
+- Title, description (with chapters, sources, credits, hashtags), thumbnail or **Test & compare** (up to 3: the main thumbnail plus 2 options; same words if testing the picture only, otherwise make the looks clearly different).
 - Audience: not made for kids. Altered or synthetic content: **Yes** when realistic AI scenes or an AI voice are used.
 - Show more:
   - Paid promotion: No (unless sponsored). Tags: the package's list (under 500 characters).
