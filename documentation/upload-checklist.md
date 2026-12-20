@@ -34,3 +34,14 @@ Generic settings learned on the first upload (2026-12-18). The episode's own val
 - Upload the Shorts after the long video is public, so it can be set as their **Related video**.
 - Read analytics at 48 hours and 7 days: impressions click-through rate, average view duration, first 30 s retention. Don't change the title or thumbnail while a test runs.
 - Test one thing at a time: thumbnails first, then titles with the winning thumbnail. Record each winner in the episode audit and `brand-kit/voice.md`.
+
+## Shorts
+- **Upload from the phone** (the regular YouTube app, not the Studio app: Studio can't upload): + → Upload a video → pick the file. Move the file to the phone through Google Drive or a USB cable, not a chat app (it compresses video).
+- **Cover:** a Short has no uploaded thumbnail. In the app, tap the pencil on the preview and pick a clear frame with a bold graphic or title. A laptop upload can't choose it.
+- In the app: title, description, Visibility → Schedule, audience "not made for kids", location. Tap Upload.
+- **Then on the laptop** (Studio → Content → Shorts → the Short → Details): Related video = the long video; playlist; Show more → Altered or synthetic content (Yes for realistic AI), category, language, location, tags; Save.
+- **Description:** hook line, "full story in the linked video", **one source** line, 3 hashtags. No credits list.
+- **Tags:** optional and weak; 5–6 for spellings and names, no more.
+- **Playlist:** one public playlist per series (long video first, then the Shorts in posting order) with a 1–2 sentence description in search words.
+- No subtitles file (captions are burned in), no end screen, no cards.
+- Schedule each Short for the time its audience is on their phones (a local evening or holiday for a regional story).
