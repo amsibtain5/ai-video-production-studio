@@ -1,1 +1,1 @@
-{"name":"ai-video-editor","private":true,"version":"1.0.0","engines":{"node":">=22"},"dependencies":{"hyperframes":"^0.9.46"}}
+{"name":"ai-video-editor","private":true,"version":"1.0.0","engines":{"node":">=22"},"dependencies":{"hyperframes":"^0.9.46","openfilm":"0.5.8"}}

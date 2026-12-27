@@ -3,25 +3,26 @@ Windows workspace for AI-generated short videos. Everything is installed **local
 
 ## Every session
 - Begin every PowerShell command that uses the tools with `. .\enable-local-tools.ps1;` (each tool call is a fresh shell; never ask me to run it). Use the PowerShell tool, not Bash. Never use the system Node (v10); install nothing globally.
-- Tools: FFmpeg/FFprobe, `whisper` (CPU, model small, `--fp16 False`), `yt-dlp`, `npx hyperframes`, `sfx`, `speak`, `export-formats`, `cut-shorts`, `watch`, skills `yt-*` and `motion-design`.
+- Tools: FFmpeg/FFprobe, `whisper` (CPU, model small, `--fp16 False`), `yt-dlp`, `npx hyperframes`, `openfilm` (timeline editor shared with the owner; read `skills/openfilm/SKILL.md`; HyperFrames stays the default), `sfx`, `earshot` (makes sound effects from words, offline), `speak`, `export-formats`, `cut-shorts`, `watch`, skills `yt-*` and `motion-design`.
 - Details, options, examples: `documentation/video-production-guide.md` (Appendix B commands, E options). Overview `README.md`; actions `documentation/quick-start.md`; one prompt per stage `prompts/01` to `13`.
 
 ## Folders (each has a README.md)
-`raw/EPxx/` original clips (read-only) · `references/` scripts, research, `flow-prompts/` · `brand-kit/` voice.md, logos, AI checklist · `assets/` music, sfx, images, fonts · `projects/EPxx-slug/` HyperFrames project · `exports/EPxx/` finals and thumbnails · `transcripts/` Whisper · `b-rolls/`, `inspirations/` · `skills/` local skills · `scripts/ tools/ templates/ prompts/ documentation/` framework · `.tools/ .venv/` installed tools, don't touch.
+`raw/EPxx/` original clips (read-only) · `references/EPxx/` one folder per episode (script, research, brief, audit, Flow prompts) · `references/flow-prompts/` shared Flow guides · `brand-kit/` voice.md, logos, AI checklist · `assets/` music, sfx, images, fonts · `projects/EPxx-slug/` HyperFrames project · `exports/EPxx/` finals and thumbnails · `transcripts/` Whisper · `b-rolls/`, `inspirations/` · `skills/` local skills · `scripts/ tools/ templates/ prompts/ documentation/` framework · `.tools/ .venv/` installed tools, don't touch.
 Naming: clip `raw/EPxx/EPxx_Sxx.mp4` (alternate `_alt2`), final `exports/EPxx/EPxx_final_{vertical_9x16,youtube_16x9,feed_4x5}.mp4` (`_v2` for a new version). Thumbnails always go in `exports/EPxx/thumbnails/` as `EPxx_thumb_<ID>_<slug>.png` (1280×720, under 2 MB), never loose in `exports/EPxx/`.
 
 ## Channel profile (fill in once per channel; see documentation/new-channel-setup.md)
 - Niche `[FILL IN]`, audience `[FILL IN]`, narrator voice `[FILL IN: Kokoro voice, see brand-kit/voice.md]`, look `[FILL IN: references/flow-prompts/style-bible.md]`.
-- Characters and recurring sets: register them in `brand-kit/characters/README.md` (C01… people, SET01… places; image prompts in `reference-prompts.md`); each script lists them in its Cast & recurring sets table and tags shots `@ID`; Flow prompts use their @ images in the SUBJECT line. Sample: `examples/`.
+- Characters and recurring sets: register them in `brand-kit/characters/README.md` (C01… people, SET01… places; image prompts in `reference-prompts.md`); each script lists them in its Cast & recurring sets table and tags shots `@ID`; Flow prompts use their @ images in the SUBJECT line. Each episode folder also gets `references/EPxx/EPxx_characters.md`: the IDs it uses, where, and their image prompts copied from the master (`brand-kit/characters/`). Sample: `examples/`.
 
 ## Rules for every edit
 1. **Never modify `raw/`.** Write new files with a suffix or version.
 2. **Ask before downloading** any file, and before deleting anything.
-3. **Audio must be CC0 / public domain** (`sfx` enforces it); log sources in `assets/attributions.md`.
+3. **Audio must be CC0 / public domain** (`sfx` enforces it; `earshot` sounds are free to use); log sources in `assets/attributions.md`.
 4. Generate Flow clips natively at the publish ratio (16:9 for main videos, 9:16 for Shorts); never crop one from the other. Label AI content before publishing (`brand-kit/ai-disclosure-checklist.md`).
 5. **Follow `brand-kit/monetization-guardrails.md` (owner's rules, take priority) and `brand-kit/content-policy.md`** at every stage: licensed footage, fonts, music and graphics only; honest titles and thumbnails; AI disclosure at upload; original researched scripts. Log every external file in `assets/attributions.md`.
+   **Thumbnails and hooks:** read `brand-kit/thumbnail-hook-mindset.md` (the owner's taste) before any thumbnail, title or hook. **Thumbnails are the backbone of every video:** follow the standard in `prompts/10-thumbnail-generation.md` (study proven viral thumbnails first, one giant realistic hero, a hidden part revealed, 0 to 4 words, cinematic light, three different ideas, feed test).
 6. **Write every script to `brand-kit/script-architecture.md`**: each beat tagged [HOW]/[WHY]/[WOW], hook rules, open loops all paid off (beat map + loop table at the end of the script).
-7. **Audit every episode with `brand-kit/compliance-audit-checklist.md`**: after the script is approved, again before the final render (shot table + assets), and on the upload metadata. Save to `references/EPxx_audit.md`; no render or upload while any item is FAIL.
+7. **Audit every episode with `brand-kit/compliance-audit-checklist.md`**: after the script is approved, again before the final render (shot table + assets), and on the upload metadata. Save to `references/EPxx/EPxx_audit.md`; no render or upload while any item is FAIL.
 8. After producing a video, check it (duration, a frame or loudness check) before saying it is done. Skills write only; I upload.
 
 ## Token economy

@@ -97,19 +97,19 @@ Which skill or tool at which stage:
 
 | Stage | Skill or tool | Prompt | Result is saved in |
 |---|---|---|---|
-| 1 Idea and research | `/yt-viral`, `tools/collect_viral_data.py` | `prompts/01` | `references/EPxx_research.md` |
-| 2 Script | `/yt-script` (reads `brand-kit/voice.md`) | `prompts/02` | `references/EPxx_script.md` |
-| 3 Scene breakdown | Claude and the style bible | `prompts/03` | `references/EPxx_brief.md` |
+| 1 Idea and research | `/yt-viral`, `tools/collect_viral_data.py` | `prompts/01` | `references/EPxx/EPxx_research.md` |
+| 2 Script | `/yt-script` (reads `brand-kit/voice.md`) | `prompts/02` | `references/EPxx/EPxx_script.md` |
+| 3 Scene breakdown | Claude and the style bible | `prompts/03` | `references/EPxx/EPxx_brief.md` |
 | 4 AI clips | Google Flow (manual), `references/flow-prompts/` | `prompts/04` | `raw/EPxx/`, `clip-log.csv` |
 | 5 Voiceover | `speak` | `prompts/05` | `projects/EPxx-slug/assets/voice/` |
 | 6 Transcription | `whisper` | `prompts/06` | `transcripts/` |
 | 7 Music and SFX | `sfx` | `prompts/09` | `assets/music/`, `assets/sfx/` |
 | 8 Edit and compose | `hyperframes` skills, `/motion-design` | `prompts/07`, `08` | `projects/EPxx-slug/renders/` |
-| 9 Quality check | `ffprobe`, `/watch` | `prompts/12` | `references/EPxx_qc.md` |
+| 9 Quality check | `ffprobe`, `/watch` | `prompts/12` | `references/EPxx/EPxx_qc.md` |
 | 10 Thumbnail | `/yt-package`, `hyperframes` | `prompts/10` | `exports/EPxx/thumbnails/` |
-| 11 Title and metadata | `/yt-package`, `/yt-seo`, `/yt-chapters` | `prompts/11` | `references/EPxx_metadata.md` |
+| 11 Title and metadata | `/yt-package`, `/yt-seo`, `/yt-chapters` | `prompts/11` | `references/EPxx/EPxx_metadata.md` |
 | 12 Export and publish | `export-formats`, the AI checklist (upload is manual) | `prompts/07` | `exports/EPxx/` |
-| Review | `/yt-retention`, `/yt-audit`, `/yt-plan`, `/yt-comment` | `prompts/13` | `references/EPxx_analytics/` |
+| Review | `/yt-retention`, `/yt-audit`, `/yt-plan`, `/yt-comment` | `prompts/13` | `references/EPxx/EPxx_analytics/` |
 
 ## What goes where
 | Folder | Put here | Who fills it |
@@ -140,14 +140,14 @@ Ask Claude in plain words, or type the skill name. Skills only write text; **non
 
 | Skill (type this) | Use it to | Example prompt |
 |---|---|---|
-| `/yt-viral` | Find what works in your niche | `/yt-viral rank references/EPxx_viral_data.json and tell me which idea to make` |
+| `/yt-viral` | Find what works in your niche | `/yt-viral rank references/EPxx/EPxx_viral_data.json and tell me which idea to make` |
 | `/yt-script` | Write hooks and a script | `/yt-script write EP01: 8 beats, 24 words each` |
 | `/yt-package` | Titles and thumbnail text, linted as a pair | `/yt-package ten titles for EP01, keep two` |
 | `/yt-seo` | Description, tags, hashtags | `/yt-seo write the description and hashtags for EP01` |
 | `/yt-chapters` | Chapters that YouTube accepts | `/yt-chapters from transcripts/EP01.srt` |
 | `/yt-edit` | Cut list from a transcript (dead air, retakes) | `/yt-edit tighten transcripts/talk.srt` |
 | `/yt-shorts` | Pick Shorts moments from a long video | `/yt-shorts which moments of this transcript work as Shorts?` |
-| `/yt-retention` | Read a retention export and fix pacing | `/yt-retention analyse references/EP01_analytics/retention.csv` |
+| `/yt-retention` | Read a retention export and fix pacing | `/yt-retention analyse references/EP01/EP01_analytics/retention.csv` |
 | `/yt-comment` | Draft comment replies in your voice | `/yt-comment reply to these comments` |
 | `/yt-plan` | Plan a week or month of uploads | `/yt-plan plan next month, 3 videos a week` |
 | `/yt-audit` | Audit a channel | `/yt-audit <channel URL>` |
@@ -163,10 +163,12 @@ Command-line tools (Claude runs them for you, or type them after `. .\enable-loc
 |---|---|---|
 | `whisper` | Speech to text and subtitles | `whisper "file.wav" --model small --language en --fp16 False --output_format all --output_dir transcripts` |
 | `speak` | Local AI voiceover (Kokoro) | `speak "Hello." --voice af_heart -o out.wav` |
+| `earshot` | Make a sound effect from words, offline and free to use | `earshot make "a deep whoosh" -o assets\sfx\whoosh_01.wav` |
 | `sfx` | Search and download CC0 sound effects and music | `sfx search whoosh` then `sfx get 1` |
 | `yt-dlp` | Download public videos for research | `yt-dlp "<url>"` |
 | `export-formats` | One master video to 16:9, 9:16 and 4:5 | `export-formats master.mp4 --srt subs.srt` |
 | `cut-shorts` | Cut vertical Shorts from a long video | `cut-shorts long.mp4 --clips "01:10-01:55"` |
+| `openfilm` | Timeline editor in the browser: change a video by hand or point at it and ask Claude | `openfilm open projects\EP01-slug-openfilm` |
 | `npx hyperframes` | HTML to video: `check`, `preview`, `render` | `npx hyperframes render --workers 1` |
 | FFmpeg | Cut, convert, mix, burn subtitles | used by the tools above |
 

@@ -9,14 +9,14 @@
 - The chosen title/thumbnail pair (prompt 10) and the audience from `voice.md`.
 
 ## Outputs
-- `references/{EPISODE}_metadata.md`: title options (ranked), description, hashtags, tags, chapters, pinned comment, thumbnail recommendation, disclosure answers.
+- `references/{EPISODE}/{EPISODE}_metadata.md`: title options (ranked), description, hashtags, tags, chapters, pinned comment, thumbnail recommendation, disclosure answers.
 - `references/episode-log.csv` updated (title, hashtags, status).
 
 ## Prompt
 ```text
 Write the YouTube metadata for {EPISODE}. Use the yt-package and yt-seo skills (and yt-chapters if the video is over 3 minutes) and read brand-kit/voice.md.
 
-Verify first: references/{EPISODE}_script.md and the thumbnails exist. If references/{EPISODE}_metadata.md exists, ask before replacing it.
+Verify first: references/{EPISODE}/{EPISODE}_script.md and the thumbnails exist. If references/{EPISODE}/{EPISODE}_metadata.md exists, ask before replacing it.
 
 Produce:
 1. Five titles with lint results (.claude\skills\yt-package\title.py). Rules: honest (the video delivers it), 60 characters or fewer, a concrete number or name, no keyword stuffing, no "you won't believe". Mark the winner.
@@ -26,7 +26,7 @@ Produce:
 5. Chapters only for long-form (first at 00:00, at least three, each at least 10 seconds): python .claude\skills\yt-chapters\chapters.py <transcript.srt> --target 8, then retitle each chapter in 3 to 5 words.
 6. A pinned comment that asks one real question or states the next episode, not a request to subscribe.
 7. Disclosure: answer YouTube's "altered or synthetic content" question with the reasoning (realistic scenes that did not happen require disclosure; clearly fantastical or animated content may not; when unsure, disclose). Also list the label setting for TikTok and Instagram/Facebook.
-Save to references/{EPISODE}_metadata.md and update references/episode-log.csv. Nothing is published.
+Save to references/{EPISODE}/{EPISODE}_metadata.md and update references/episode-log.csv. Nothing is published.
 ```
 
 ## Optimisation rules

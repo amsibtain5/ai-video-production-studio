@@ -65,7 +65,7 @@ flowchart LR
   G --> H["Platform exports<br/>exports/EPxx/"]
   H --> I["Thumbnail and metadata<br/>exports/EPxx/thumbnails, references/"]
   I --> J["Upload by hand"]
-  J --> K["Analytics review<br/>references/EPxx_analytics/"]
+  J --> K["Analytics review<br/>references/EPxx/EPxx_analytics/"]
   K --> A
 ```
 
@@ -104,6 +104,7 @@ flowchart LR
 | npm | Installs HyperFrames | 11.19.1 (portable) | with portable Node | `npm --version` (after activate) | Mandatory |
 | FFmpeg, FFprobe | Media processing | 9.0.2 (gyan.dev essentials) | **project-level**, `.tools\ffmpeg\bin` | `ffmpeg -version` | Mandatory |
 | HyperFrames | Composition and render | 0.9.46 | **project-level**, `node_modules` (npm) | `npx hyperframes --version` | Mandatory |
+| OpenFilm | Timeline editor shared with Claude | 0.5.8 | **project-level**, `node_modules` (npm); its browser and settings in `.tools\` | `openfilm doctor` | Optional to use |
 | Chrome headless shell | HyperFrames renderer | 152.0.7977.30 | **user-level** cache `~\.cache\hyperframes\chrome` | `npx hyperframes doctor` | Mandatory (auto-downloaded) |
 | Whisper "small" model | Transcription model | cached (about 672 MB incl. smaller models) | `.tools\cache\whisper` | `verify-environment.ps1` | Downloads on first use |
 | Kokoro voice model | AI voice | cached (337 MB) | `.tools\cache\hyperframes\tts` | `verify-environment.ps1` | Downloads on first use |
@@ -177,8 +178,8 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 | Folder | Purpose and contents | Stage | Created by | Keep or clean |
 |---|---|---|---|---|
 | `raw/` | Original Flow clips, e.g. `raw/EPxx/EPxx_S01.mp4` to `S08.mp4`. **Never edited.** Move loose downloads into the right episode folder by hand | 4 | You (downloads) | **Keep, back up** |
-| `references/` | `EPxx_script.md`, `EPxx_viral_data.json`, `episode-log.csv`; `EPxx_brief.md`, `_metadata.md`, `_qc.md` per episode | 1 to 12 | Claude and you | Keep |
-| `references/flow-prompts/` | `style-bible.md` (template to fill in), `prompt-template.md`, `EPxx_prompts.md`, `clip-log.csv` | 3, 4 | Claude and you | Keep |
+| `references/` | `episode-log.csv`, `content-plan.md`; one folder per episode, `references/EPxx/`, holding everything for that episode: `EPxx_script.md`, `EPxx_research.md`, `EPxx_brief.md`, `EPxx_audit.md`, `EPxx_prompts.md` (Flow), `EPxx_viral_data.json`, `_metadata.md`, `_qc.md` | 1 to 12 | Claude and you | Keep |
+| `references/flow-prompts/` | Shared Flow guides: `style-bible.md` (template to fill in), `prompt-template.md`, `cinematography-guide.md`, `clip-log.csv` (episode prompts live in `references/EPxx/`) | 3, 4 | Claude and you | Keep |
 | `brand-kit/` | `voice.md` (voice profile template to fill in), `ai-disclosure-checklist.md`; logo, intro/outro, colors go here | all | You and Claude | Keep |
 | `assets/music`, `assets/sfx` | CC0 audio from `sfx` (one track, one whoosh so far) | 7 | `sfx` tool | Keep; sources in `attributions.md` |
 | `assets/images` | Your character reference images (front, three-quarter, face) saved from Google | 4 | You (from Google) | Keep |
@@ -214,7 +215,7 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 | Project files | `projects/EPxx-slug/` |
 | Intermediate renders | `projects/EPxx-slug/renders/` |
 | Final videos | `exports/EPxx/` |
-| YouTube metadata | `references/EPxx_metadata.md` |
+| YouTube metadata | `references/EPxx/EPxx_metadata.md` |
 | Logs | `logs/` (setup), `references/flow-prompts/clip-log.csv` and `references/episode-log.csv` (production) |
 | Temporary files | system temp or the project's cache folders; nothing important lives there |
 | Reusable templates | `templates/` |
@@ -283,9 +284,9 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 - **When:** stage 1, choosing an idea.
 - **Inputs:** `collected.json` with at least 4 videos per channel: `[{"channel","title","views","url","duration"}]` (`tools\collect_viral_data.py` creates it from public listings; no login).
 - **Outputs:** top outliers with multiples, the hook formula of each title (a judgement about the title, not proof of why it worked), the one structure they share, and what you could make this week.
-- **Invoke:** `/yt-viral` or `$env:PYTHONUTF8='1'; .\.venv\Scripts\python.exe .claude\skills\yt-viral\swipe.py references\EP02_viral_data.json --min 2.0`
+- **Invoke:** `/yt-viral` or `$env:PYTHONUTF8='1'; .\.venv\Scripts\python.exe .claude\skills\yt-viral\swipe.py references\EP02\EP02_viral_data.json --min 2.0`
 - **Dependencies:** Python venv; `yt-dlp` for collection.
-- **Example:** "Use /yt-viral on references/EP02_viral_data.json and tell me which idea I could make this week."
+- **Example:** "Use /yt-viral on references/EP02/EP02_viral_data.json and tell me which idea I could make this week."
 
 **`yt-script`**
 - **Purpose:** one idea into a script someone finishes: five hooks against 21 formulas, scored, then the script beat by beat with `[ON SCREEN: ...]`.
@@ -365,6 +366,8 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 | Command | Does | Example |
 |---|---|---|
 | `speak` | Local AI voice (Kokoro) | `speak "Line." --voice af_heart -o out.wav` (`speak --list` for voices) |
+| `openfilm` | Timeline editor in the browser; work on a copy in `projects/EPxx-slug-openfilm/` (details: `skills/openfilm/SKILL.md`) | `openfilm open projects\EP02-slug-openfilm`, `openfilm film render --workers 1` |
+| `earshot` | Make sound effects from words, offline (no speech or music) | `earshot sounds`, `earshot make "a deep whoosh" -o assets\sfx\whoosh_01.wav` |
 | `sfx` | Search/download CC0 SFX and music (Openverse) | `sfx search whoosh`, `sfx get 1`, `sfx search chill --music` |
 | `export-formats` | One master to 16:9 (1440p by default, lanczos + light `cas` sharpening; `--youtube-res 1080` or `2160`, `--sharpen 0` to turn it off), 9:16 (1440x2560 by default, `--vertical-res 1920` for 1080x1920) and 4:5 with loudness matched. Strips all tool/encoder metadata from every output. | `export-formats master.mp4 --out-dir exports\EP02 --name EP02_final` |
 | `cut-shorts` | Cut vertical Shorts from a long video | `cut-shorts long.mp4 --clips "01:10-01:55@left" --srt full.srt` |
@@ -477,7 +480,7 @@ Follow these 12 stages in order for every video. Each stage names the skill or t
 ```powershell
 .\scripts\new-episode.ps1 -Episode EP02 -Title "Working title" -Slug my-topic
 ```
-(creates `raw\EP02`, `projects\EP02-my-topic`, `exports\EP02\thumbnails`, `references\EP02_brief.md` and a row in `references\episode-log.csv`).
+(creates `raw\EP02`, `projects\EP02-my-topic`, `exports\EP02\thumbnails`, `references\EP02\EP02_brief.md` and a row in `references\episode-log.csv`).
 
 ```mermaid
 flowchart LR
@@ -489,21 +492,21 @@ flowchart LR
 - **Do:** choose a niche angle, study what already works, define one viewer, decide how yours differs, set the objective (for example "test a cold-open hook").
 - **Skill/tool:** `/yt-viral`, `/yt-plan`, `tools\collect_viral_data.py`. **Prompt:** `prompts/01-video-idea-research.md`.
 - **Inputs:** niche and a few search phrases; `brand-kit/voice.md`.
-- **Outputs:** `references/EPxx_viral_data.json`, `references/EPxx_research.md` (audience, angle, objective, 3 ranked ideas).
+- **Outputs:** `references/EPxx/EPxx_viral_data.json`, `references/EPxx/EPxx_research.md` (audience, angle, objective, 3 ranked ideas).
 - **Check:** the sample size is stated; the idea is original, not a rewrite of one competitor video; competition and policy risk are named.
 
 ## Stage 2: Content and script
 - **Do:** write the concept, five hooks (keep the best two), the story as beats (one per shot, 8 seconds each), a turn by beat 2, the payoff, one closing ask; add `[ON SCREEN: ...]` for every beat and the transition style (dip-to-dark cuts).
 - **Skill/tool:** `/yt-script` (`hookscore.py`). **Prompt:** `prompts/02-script-generation.md`.
 - **Inputs:** the chosen idea, `voice.md` (narrator rules, 24 words per beat).
-- **Outputs:** `references/EPxx_script.md` (hooks with scores, narration, runtime).
+- **Outputs:** `references/EPxx/EPxx_script.md` (hooks with scores, narration, runtime).
 - **Check:** every line fits its shot; the hook is in the first 2 seconds; nothing claims to be real; end with a cliffhanger or "part two" only if you will make it.
 
 ## Stage 3: Scene breakdown and prompts
 - **Do:** convert the script into a shot table, then write one Flow prompt per shot.
 - **Skill/tool:** none; files in `references/flow-prompts/`. **Prompts:** `prompts/03-scene-breakdown.md`, `prompts/04-ai-video-generation-prompts.md`.
 - **Inputs:** approved script, `style-bible.md`, `prompt-template.md`, `cinematography-guide.md` (camera angles, shot sizes and movements for the `CAMERA:` line).
-- **Outputs:** shot table in `references/EPxx_brief.md`; `references/flow-prompts/EPxx_prompts.md`; one `pending` row per shot in `clip-log.csv`.
+- **Outputs:** shot table in `references/EPxx/EPxx_brief.md`; `references/EPxx/EPxx_prompts.md`; one `pending` row per shot in `clip-log.csv`.
 - **Consistency rules:**
   - **Characters:** create reference images once (Flow image generation: front, three-quarter and face views), name them (`@[name]_front` ...), keep copies in `assets/images/`, attach up to three per prompt (Flow's limit for reference images), and define the character in the prompt only by those references; the full text description stays in `style-bible.md` as a fallback.
   - **Style:** copy the STYLE line word for word into every prompt (look, light, vertical 9:16). Same location, props and time of day wording across shots.
@@ -568,7 +571,7 @@ flowchart LR
 - **Output:** `projects/EPxx-slug/renders/EPxx_master.mp4`; exports in `exports/EPxx/`.
 
 ## Stage 9: Quality assurance
-Run `prompts/12-video-quality-check.md` on every export; it writes `references/EPxx_qc.md`.
+Run `prompts/12-video-quality-check.md` on every export; it writes `references/EPxx/EPxx_qc.md`.
 
 | Check | Standard | How |
 |---|---|---|
@@ -592,7 +595,7 @@ Run `prompts/12-video-quality-check.md` on every export; it writes `references/E
 
 ## Stage 11: YouTube title, description and metadata
 - **Do:** write titles, description, tags, hashtags, chapters (long-form), a pinned comment and the AI-disclosure answers.
-- **Skill/tool:** `/yt-package`, `/yt-seo`, `/yt-chapters`. **Prompt:** `prompts/11-youtube-seo-metadata.md`. **Output:** `references/EPxx_metadata.md`.
+- **Skill/tool:** `/yt-package`, `/yt-seo`, `/yt-chapters`. **Prompt:** `prompts/11-youtube-seo-metadata.md`. **Output:** `references/EPxx/EPxx_metadata.md`.
 - **Example shape (placeholders, fill in for your video):**
   - Title: *[curiosity or promise, 60 characters or fewer]*, paired with thumbnail text of 2 to 4 words.
   - Description, first two lines: "[One sentence with the search words and the payoff.] [Disclosure: visuals and narration are AI-generated.]"
@@ -603,11 +606,11 @@ Run `prompts/12-video-quality-check.md` on every export; it writes `references/E
 ## Stage 12: Final publication
 - **File naming:** `EPxx_final_vertical_9x16.mp4` (a new version adds `_v2`, `_v3`); keep older versions until you are sure.
 - **Export settings:** H.264 video at CRF 20, AAC 192 kbps audio, 24 fps, `+faststart`, loudness -14 LUFS (all done by `export-formats`).
-- **Metadata validation:** title, description, thumbnail, hashtags and disclosure match `references/EPxx_metadata.md`; the QC report is all PASS.
+- **Metadata validation:** title, description, thumbnail, hashtags and disclosure match `references/EPxx/EPxx_metadata.md`; the QC report is all PASS.
 - **Upload preparation:** the video, thumbnail and text ready; for Shorts check the current maximum length in YouTube's help; one native upload per platform (do not repost a file carrying another app's watermark).
 - **YouTube publishing checklist (manual in Studio):** upload the vertical file; add title, description, thumbnail; answer "Altered or synthetic content" (Attributes > AI use) truthfully; set audience; choose visibility; publish. On TikTok turn on the AI-generated content label; on Instagram/Facebook use the AI label option.
 - **Copyright and disclosure:** CC0 audio only; no third-party footage; check Flow's terms and watermark rules for your plan; keep the AI label on every post (3.7).
-- **Keep for later revisions:** do not delete `raw/`, `projects/EPxx-slug/`, `references/EPxx_*` or `exports/`; back them up. Caches in the project can be deleted.
+- **Keep for later revisions:** do not delete `raw/`, `projects/EPxx-slug/`, `references/EPxx/EPxx_*` or `exports/`; back them up. Caches in the project can be deleted.
 - **Automation:** **none is configured.** Publishing is manual. A YouTube API upload would need Google OAuth credentials that are not set up here.
 - **Record:** update `references/episode-log.csv` (platforms posted, date, status).
 
@@ -623,7 +626,7 @@ Run `prompts/12-video-quality-check.md` on every export; it writes `references/E
 | Factor | What to do | How to measure |
 |---|---|---|
 | **Topic demand** | Look for outliers in the niche: videos far above their own channel's typical views | `/yt-viral` multiples (prompts/01); outliers rest on small samples, say so |
-| **Audience intent** | Decide what the viewer wants at that moment (a story, an answer, a feeling) and deliver exactly that | One sentence in `references/EPxx_research.md` |
+| **Audience intent** | Decide what the viewer wants at that moment (a story, an answer, a feeling) and deliver exactly that | One sentence in `references/EPxx/EPxx_research.md` |
 | **Competition** | Collect public data from 6 to 10 channels; note how crowded the genre is and what they all repeat | `tools\collect_viral_data.py` |
 | **Differentiation** | Own character, world and angle; not a retelling of a competitor video | Research file: "how mine differs" |
 | **Curiosity** | A question the viewer cannot close in the first 2 seconds | Hook scoring plus your own judgement |
@@ -688,7 +691,7 @@ Official definitions: [Understand your YouTube content performance](https://supp
 
 Prompt to give Claude Code after you have the data:
 ```text
-Review the performance of EP02. The data is in references/EP02_analytics/ (retention.csv, shorts.md). Use the yt-retention skill to find the hook leak, the cliffs (with what was said or shown there) and the slide. Compare viewed vs swiped away and average view duration with my other episodes in references/episode-log.csv, not with outside benchmarks. Say how many videos each pattern rests on. Give me the ONE biggest fix, three things to keep, and a concrete brief for EP03. Never invent a number; ask me for missing data.
+Review the performance of EP02. The data is in references/EP02/EP02_analytics/ (retention.csv, shorts.md). Use the yt-retention skill to find the hook leak, the cliffs (with what was said or shown there) and the slide. Compare viewed vs swiped away and average view duration with my other episodes in references/episode-log.csv, not with outside benchmarks. Say how many videos each pattern rests on. Give me the ONE biggest fix, three things to keep, and a concrete brief for EP03. Never invent a number; ask me for missing data.
 ```
 
 ## 3.7 Copyright and monetization safeguards
@@ -727,7 +730,7 @@ Always check the live policy pages; they change. Sources fetched on 2026-11-18:
 | Master render | `projects/.../renders/EPxx_master.mp4` (`_v2` for a new version) | |
 | Final exports | `exports/EPxx/EPxx_final_{vertical_9x16,youtube_16x9,feed_4x5}.mp4`; versions `EPxx_final_v2_...` | |
 | Thumbnails | `exports/EPxx/thumbnails/EPxx_thumb_{16x9,9x16}.jpg` | |
-| Per-episode notes | `references/EPxx_{brief,script,research,metadata,qc}.md`, `references/EPxx_analytics/` | |
+| Per-episode notes | `references/EPxx/EPxx_{brief,script,research,metadata,qc}.md`, `references/EPxx/EPxx_analytics/` | |
 
 ## B. Command reference (after `. .\enable-local-tools.ps1`)
 
@@ -742,7 +745,7 @@ export-formats master.mp4 --out-dir exports\EPxx --name EPxx_final
 cut-shorts long.mp4 --clips "01:10-01:55@left" --srt full.srt
 watch "<url or file>" --question "..."
 npx hyperframes check --json | snapshot --at 1,5,9 | preview --background | render --quality looks --workers 1 -o renders\EPxx_master.mp4
-.\.venv\Scripts\python.exe tools\collect_viral_data.py --queries "<phrase>" --out references\EPxx_viral_data.json
+.\.venv\Scripts\python.exe tools\collect_viral_data.py --queries "<phrase>" --out references\EPxx\EPxx_viral_data.json
 ```
 
 ## C. Assumptions and limits
@@ -772,7 +775,7 @@ All other items in this framework are new files.
 
 **`cut-shorts`** `<long.mp4> --clips "01:10-01:55,03:20-04:05@left" --srt transcripts/<name>.srt` (or `--clips-file clips.txt`, one `START-END [@focus] [label]` per line) cuts each moment, crops to 9:16 around the chosen focus (`@left`, `@center`, `@right` or 0.0 to 1.0; `--fit blur` keeps the whole frame), burns in captions re-timed from the full SRT, matches loudness, and saves `exports/<name>/shorts/` plus `shorts.csv`. The crop is a fixed window and does not follow the subject, so frame key action in the centre third when generating 16:9 clips. `/yt-shorts` picks the moments from a transcript first.
 
-**Episode build pattern.** Clips `raw/EPxx/EPxx_Sxx.mp4` -> HyperFrames project `projects/EPxx-slug/` (clips, music, whoosh, animated captions inside the TikTok/Reels/Shorts safe area, AI-generated badge, end card) -> master `projects/EPxx-slug/renders/EPxx_master.mp4` -> `export-formats` -> `exports/EPxx/EPxx_final_*.mp4`. For an AI voiceover use the local Kokoro voice chosen in `brand-kit/voice.md`: `speak "text" --voice <voice> -o out.wav` (wraps `npx hyperframes tts`; the model, about 340 MB, lives in `.tools/cache/hyperframes/tts`; `HYPERFRAMES_PYTHON` is set by the enable script). Keep per-shot narration in `projects/EPxx-slug/assets/voice/`, get word timings with Whisper and time captions to the voice (an optional per-episode build script can generate the files). Captions come from `references/EPxx_script.md`. Render with `--workers 1` (low memory). Label the voice as AI-generated when posting.
+**Episode build pattern.** Clips `raw/EPxx/EPxx_Sxx.mp4` -> HyperFrames project `projects/EPxx-slug/` (clips, music, whoosh, animated captions inside the TikTok/Reels/Shorts safe area, AI-generated badge, end card) -> master `projects/EPxx-slug/renders/EPxx_master.mp4` -> `export-formats` -> `exports/EPxx/EPxx_final_*.mp4`. For an AI voiceover use the local Kokoro voice chosen in `brand-kit/voice.md`: `speak "text" --voice <voice> -o out.wav` (wraps `npx hyperframes tts`; the model, about 340 MB, lives in `.tools/cache/hyperframes/tts`; `HYPERFRAMES_PYTHON` is set by the enable script). Keep per-shot narration in `projects/EPxx-slug/assets/voice/`, get word timings with Whisper and time captions to the voice (an optional per-episode build script can generate the files). Captions come from `references/EPxx/EPxx_script.md`. Render with `--workers 1` (low memory). Label the voice as AI-generated when posting.
 
 **`watch` skill** (`skills/watch/`, from github.com/bradautomates/claude-video v0.3.2, MIT): `watch "<url-or-file>" --question "..."` (`--detail transcript` = captions only, `--max-frames N`). Read the report, then view the frame paths it lists. Config is in `.tools\home\.config\watch\.env` (engine local, no speech fallback). YouTube captions are used when present; for local files or caption-less videos there is no transcript, so run `whisper` on the file separately. Options: `skills/watch/SKILL.md`.
 

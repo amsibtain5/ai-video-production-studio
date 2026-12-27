@@ -25,5 +25,5 @@ Applies to every stage: research, scripts, shot plans, Flow prompts, edits, Shor
 
 ## How Claude applies this
 - Shot tables and scripts mark every external asset `[LICENCE CHECK]` or `[NEEDS APPROVAL]` until it is verified and logged in `assets/attributions.md`.
-- Every claim in a script carries a source ID from `references/EPxx_research.md`; anything without one is marked `[UNVERIFIED]`.
+- Every claim in a script carries a source ID from `references/EPxx/EPxx_research.md`; anything without one is marked `[UNVERIFIED]`.
 - Other creators' videos are used only as research (titles, public comments, notes), never as footage.

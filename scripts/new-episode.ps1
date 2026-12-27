@@ -3,7 +3,7 @@
     Creates the folders and starter files for a new video episode. Never overwrites anything.
 
 .DESCRIPTION
-    Creates raw\EPxx, projects\EPxx-<slug>, exports\EPxx (+ thumbnails), references\EPxx_brief.md
+    Creates raw\EPxx, projects\EPxx-<slug>, exports\EPxx (+ thumbnails), references\EPxx\EPxx_brief.md
     (from templates\episode-brief.template.md) and one row in references\episode-log.csv.
     Existing folders, files and log rows are left untouched.
 
@@ -40,12 +40,12 @@ foreach ($d in @("raw\$Episode", "projects\$Episode-$Slug", "exports\$Episode", 
     else { Step "create   $d" { New-Item -ItemType Directory -Force -Path $p | Out-Null } }
 }
 
-$briefPath = Join-Path $Root "references\${Episode}_brief.md"
+$briefPath = Join-Path $Root "references\${Episode}\${Episode}_brief.md"
 $tpl = Join-Path $Root 'templates\episode-brief.template.md'
-if (Test-Path -LiteralPath $briefPath) { Write-Host "exists   references\${Episode}_brief.md" -ForegroundColor DarkGray }
+if (Test-Path -LiteralPath $briefPath) { Write-Host "exists   references\${Episode}\${Episode}_brief.md" -ForegroundColor DarkGray }
 elseif (-not (Test-Path -LiteralPath $tpl)) { Write-Warning 'templates\episode-brief.template.md not found; brief not created.' }
 else {
-    Step "create   references\${Episode}_brief.md (from template)" {
+    Step "create   references\${Episode}\${Episode}_brief.md (from template)" {
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $briefPath) | Out-Null
         $t = [IO.File]::ReadAllText($tpl)
         $t = $t.Replace('{{EPISODE}}', $Episode).Replace('{{TITLE}}', $(if ($Title) { $Title } else { '(working title)' })).Replace('{{SLUG}}', $Slug).Replace('{{DATE}}', (Get-Date -Format 'yyyy-MM-dd'))
@@ -69,4 +69,4 @@ else {
     }
 }
 Write-Host ""
-Write-Host "Next: put the generated clips in raw\$Episode (named ${Episode}_S01.mp4, ${Episode}_S02.mp4 ...) and fill references\${Episode}_brief.md." -ForegroundColor Green
+Write-Host "Next: put the generated clips in raw\$Episode (named ${Episode}_S01.mp4, ${Episode}_S02.mp4 ...) and fill references\${Episode}\${Episode}_brief.md." -ForegroundColor Green

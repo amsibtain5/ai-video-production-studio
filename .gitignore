@@ -12,6 +12,7 @@ __pycache__/
 **/.hyperframes/
 **/.transcode-cache/
 **/.waveform-cache/
+**/.openfilm/
 
 # --- Local-only: logs and reports contain this machine's paths and user name ---
 logs/
@@ -55,7 +56,6 @@ assets/*/*
 # --- Episode content (yours, not the framework). Remove a line to track that file. ---
 references/EP[0-9]*
 references/episode-log.csv
-references/flow-prompts/EP[0-9]*
 references/flow-prompts/clip-log.csv
 
 # --- Older files that the scripts/ folder replaces ---

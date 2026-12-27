@@ -5,3 +5,5 @@ yt-dlp[default]==2026.10.26
 # local AI voice (used by "speak" / npx hyperframes tts)
 kokoro-onnx==0.6.1
 soundfile==0.14.0
+# sound effects made on this computer (used by "earshot"; MIT, output free to use, from CC0 recordings), pinned to a reviewed commit
+earshot @ https://github.com/Leonxlnx/earshot/archive/613c86743cc912c1dbbbf7a8c54ac472184b5b05.zip

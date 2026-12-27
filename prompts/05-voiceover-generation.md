@@ -5,7 +5,7 @@
 **Skills and tools:** `speak` (Kokoro, local, free), `whisper` (listen-back check), `brand-kit\voice.md`. Alternative: your own or an external recording (approach B).
 
 ## Inputs
-- `references/{EPISODE}_script.md` (final narration lines) and `brand-kit/voice.md` (voice `af_heart`, US English, speed 1.0).
+- `references/{EPISODE}/{EPISODE}_script.md` (final narration lines) and `brand-kit/voice.md` (voice `af_heart`, US English, speed 1.0).
 - The project folder `projects/{EPISODE}-{SLUG}/`.
 
 ## Outputs
@@ -17,7 +17,7 @@
 ```text
 Generate the narration for {EPISODE}. Follow CLAUDE.md.
 
-Verify first: references/{EPISODE}_script.md exists; brand-kit/voice.md names the voice; projects/{EPISODE}-{SLUG}/ exists. If assets/voice already has files, list them and ask before replacing any.
+Verify first: references/{EPISODE}/{EPISODE}_script.md exists; brand-kit/voice.md names the voice; projects/{EPISODE}-{SLUG}/ exists. If assets/voice already has files, list them and ask before replacing any.
 
 1. Put the narration lines (one per beat, exactly as in the script) in a text file, then for each beat run:
    . .\enable-local-tools.ps1; speak "<line>" --voice af_heart -o projects\{EPISODE}-{SLUG}\assets\voice\b0N.wav

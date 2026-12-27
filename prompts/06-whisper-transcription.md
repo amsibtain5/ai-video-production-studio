@@ -12,7 +12,7 @@
 
 ## Inputs
 - An audio or video file, for example `projects/{EPISODE}-{SLUG}/assets/audio/voiceover.wav`.
-- Optionally the script to compare with: `references/{EPISODE}_script.md`.
+- Optionally the script to compare with: `references/{EPISODE}/{EPISODE}_script.md`.
 
 ## Outputs
 - `transcripts/{EPISODE}_{NAME}.srt` and `.vtt` (subtitles), optionally `.json` (word timings) and `.txt`.

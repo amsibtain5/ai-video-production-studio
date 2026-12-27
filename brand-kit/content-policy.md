@@ -28,7 +28,7 @@ YouTube does not monetise mass-produced or repetitive content, including templat
 | Internet Archive / Prelinger | Yes, if marked public domain | Check each item's rights statement; log it. |
 | Wikimedia Commons | Yes, per file | Only CC0, public domain, or CC BY / BY-SA with the credit added to the description. Log the exact licence. |
 | Pixabay | Yes | Pixabay Content License allows YouTube use, no attribution needed; no misleading use; logos, trademarks and identifiable people may carry separate rights. Skip clips from accounts that look like re-uploaders. Log it anyway. |
-| Pexels | Not yet | Licence not verified in this check; verify before first use. |
+| Pexels | Yes (verified 2026-12-21) | Pexels licence: free use including commercial, no attribution needed, editing allowed. Not allowed: showing identifiable people in a bad light, implying endorsement by people or brands in the clip, reselling unaltered copies. Avoid clips with identifiable faces or logos; save the clip's page URL and log it. |
 | Other YouTube videos, TV, news, films, games | **No** | Analysis only (transcripts, pacing, comments). Never reused in your videos. |
 | Google Maps / Google Earth screenshots | No (without following Google's attribution rules) | Use public-domain map data (e.g. Natural Earth) for your own maps. |
 
@@ -59,3 +59,4 @@ Every external file (footage, image, music, sound, font) gets one line in `asset
 - YouTube monetisation policies (inauthentic content): https://support.google.com/youtube/answer/1311392
 - Spam, deceptive practices and scams policies: https://support.google.com/youtube/answer/2801973
 - Pixabay content licence: https://pixabay.com/service/license/ and FAQ https://pixabay.com/service/faq/
+- Pexels licence (read 2026-12-21): https://www.pexels.com/license/

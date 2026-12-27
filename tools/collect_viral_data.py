@@ -31,7 +31,7 @@ def flat(url, end):
 def main():
     ap = argparse.ArgumentParser(description="Collect public channel/video view data for niche research.")
     ap.add_argument("--queries", nargs="+", required=True, help='search phrases, e.g. "AI short story"')
-    ap.add_argument("--out", required=True, help="output JSON path, e.g. references/EP02_viral_data.json")
+    ap.add_argument("--out", required=True, help="output JSON path, e.g. references/EP02/EP02_viral_data.json")
     ap.add_argument("--per-query", type=int, default=20, help="search results to read per query (default 20)")
     ap.add_argument("--max-channels", type=int, default=10, help="channels to keep (default 10)")
     a = ap.parse_args()

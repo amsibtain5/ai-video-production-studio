@@ -79,7 +79,7 @@ Check 'FFmpeg (portable) and a real encode test' $true {
 }
 Check 'FFprobe (portable)' $true { $e = Join-Path $Tools 'ffmpeg\bin\ffprobe.exe'; if (-not (Test-Path $e)) { throw 'not installed' }; ((Run $e @('-version')).Text -split "`n")[0] -replace ' Copyright.*', '' }
 Check 'Python venv (.venv)' $true { if (-not (Test-Path $VenvPy)) { throw 'not created' }; (Run $VenvPy @('--version')).Text.Trim() }
-foreach ($pkg in 'openai-whisper', 'yt-dlp', 'kokoro-onnx', 'soundfile', 'torch') {
+foreach ($pkg in 'openai-whisper', 'yt-dlp', 'kokoro-onnx', 'soundfile', 'earshot', 'torch') {
     $p = $pkg
     Check "Python package: $p" $true {
         if (-not (Test-Path $VenvPy)) { throw 'venv missing' }
@@ -97,6 +97,7 @@ Check 'HyperFrames doctor: FFmpeg, FFprobe, Chrome' $true {
     $bad = @($doc.checks | Where-Object { $_.name -in 'FFmpeg', 'FFprobe', 'Chrome', 'Node.js' -and -not $_.ok } | ForEach-Object { $_.name })
     if ($bad.Count) { throw ('not ok: ' + ($bad -join ', ')) }; 'all ok'
 }
+Check 'OpenFilm (timeline editor)' $true { $r = Run (Join-Path $Tools 'node\node.exe') @((Join-Path $Root 'node_modules\openfilm\bin\openfilm.mjs'), '--version'); if ($r.Code -ne 0) { throw 'not installed (run setup)' }; ($r.Text -split "`n" | Select-Object -Last 1).Trim() }
 Check 'enable-local-tools.ps1 loads in a clean PowerShell' $true {
     $ps = (Get-Command powershell.exe -ErrorAction Stop).Source
     $r = Run $ps @('-NoProfile', '-Command', ". '$Root\enable-local-tools.ps1' | Out-Null; ffmpeg -version | Select-Object -First 1; node --version")

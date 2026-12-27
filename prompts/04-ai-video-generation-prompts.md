@@ -5,19 +5,20 @@
 **Skills and tools:** `references/flow-prompts/prompt-template.md`, `style-bible.md`, `cinematography-guide.md`, `clip-log.csv`. No skill is required.
 
 ## Inputs
-- Shot table in `references/{EPISODE}_brief.md`.
+- Shot table in `references/{EPISODE}/{EPISODE}_brief.md`.
 - `references/flow-prompts/style-bible.md` and the reference images (e.g. `@[name]_front`, `@[name]_three-quarter`, `@[name]_face`, saved copies in `assets/images/`).
 - Flow settings: Orientation vertical (9:16), 8 seconds, 2 to 4 outputs per prompt (set in the generation settings at the bottom of the prompt box).
 
 ## Outputs
-- `references/flow-prompts/{EPISODE}_prompts.md`: Step 0 (reference images, if new), the settings checklist, and one prompt block per shot.
+- `references/{EPISODE}/{EPISODE}_prompts.md`: Step 0 (reference images, if new), the settings checklist, and one prompt block per shot.
+- `references/{EPISODE}/{EPISODE}_characters.md`: the character and set IDs this episode uses, the shots each appears in, and their reference-image prompts copied from `brand-kit/characters/reference-prompts.md` (the master).
 - One row per shot in `references/flow-prompts/clip-log.csv` (verdict `pending`).
 
 ## Prompt
 ```text
 Write the Flow prompts for {EPISODE}. Use references/flow-prompts/prompt-template.md (fields SUBJECT, ACTION, SETTING, CAMERA, STYLE, AUDIO, AVOID) and references/flow-prompts/style-bible.md.
 
-Verify first: the shot table in references/{EPISODE}_brief.md exists; the style bible exists; list which reference images exist in assets/images/. If references/flow-prompts/{EPISODE}_prompts.md or rows for {EPISODE} in clip-log.csv already exist, ask before changing them.
+Verify first: the shot table in references/{EPISODE}/{EPISODE}_brief.md exists; the style bible exists; list which reference images exist in assets/images/. If references/{EPISODE}/{EPISODE}_prompts.md or rows for {EPISODE} in clip-log.csv already exist, ask before changing them.
 
 Rules:
 - One prompt per shot, 9:16, about 8 seconds. In SUBJECT define a recurring character ONLY through its @reference images ("[Character] exactly as shown in @a, @b and @c"), led by the view that matters for that shot. Keep the full description only in style-bible.md as the fallback.

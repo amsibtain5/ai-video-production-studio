@@ -18,6 +18,20 @@ function whisper { & "$root\.venv\Scripts\python.exe" -m whisper @args }
 # Free SFX / music search + download (Openverse)
 function sfx { & "$root\.venv\Scripts\python.exe" "$root\tools\sfx.py" @args }
 
+# Make sound effects from words, offline (Earshot):  earshot make "a deep whoosh" -o assets\sfx\whoosh_01.wav   |   earshot sounds
+function earshot { $old = $env:EARSHOT_HOME; $env:EARSHOT_HOME = "$root\.tools\cache\earshot"; try { & "$root\.venv\Scripts\python.exe" -m earshot @args } finally { $env:EARSHOT_HOME = $old } }
+
+# OpenFilm (github.com/openfilm/openfilm): a timeline editor in the browser that you and Claude share. Settings, browser and
+# keys stay in .tools\, usage statistics are off.   openfilm open projects\EPxx-slug-openfilm   |   openfilm doctor
+function openfilm {
+    $set = @{ OPENFILM_HOME = "$root\.tools\openfilm"; OPENFILM_SKILLS = "$root\.tools\openfilm\skills"; OPENFILM_SAVED = "$root\.tools\openfilm\saved"
+        OPENFILM_LIBRARY = "$root\projects\openfilm"; OPENFILM_EXPORTS = "$root\projects\openfilm\exports"; PLAYWRIGHT_BROWSERS_PATH = "$root\.tools\browsers"
+        OPENFILM_NO_STATS = '1'; OPENFILM_NO_UPDATE_CHECK = '1' }
+    $old = @{}; foreach ($k in $set.Keys) { $old[$k] = [Environment]::GetEnvironmentVariable($k); [Environment]::SetEnvironmentVariable($k, $set[$k]) }
+    try { & "$root\.tools\node\node.exe" "$root\node_modules\openfilm\bin\openfilm.mjs" @args }
+    finally { foreach ($k in $old.Keys) { [Environment]::SetEnvironmentVariable($k, $old[$k]) } }
+}
+
 # watch skill (github.com/bradautomates/claude-video): keep its config/cache inside the workspace
 # instead of the user profile:  watch "<url-or-file>" --question "..."   |   watch-setup --json
 function Invoke-WatchScript($script, $rest) {

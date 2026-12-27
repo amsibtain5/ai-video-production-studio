@@ -281,18 +281,20 @@ function Install-LocalFFmpeg {
 
 function Install-NpmPackages {
     $hf = Join-Path $script:Root 'node_modules\hyperframes\package.json'
-    if (Test-Path -LiteralPath $hf) { Add-Result 'HyperFrames' 'npm package' 'OK' ('version ' + (Get-Content -LiteralPath $hf -Raw | ConvertFrom-Json).version); return }
+    $of = Join-Path $script:Root 'node_modules\openfilm\package.json'
+    if ((Test-Path -LiteralPath $hf) -and (Test-Path -LiteralPath $of)) { Add-Result 'OpenFilm' 'npm package' 'OK' ('version ' + (Get-Content -LiteralPath $of -Raw | ConvertFrom-Json).version); Add-Result 'HyperFrames' 'npm package' 'OK' ('version ' + (Get-Content -LiteralPath $hf -Raw | ConvertFrom-Json).version); return }
     $npm = Join-Path $script:Tools 'node\npm.cmd'
     if (-not (Test-Path -LiteralPath $npm)) { Add-Result 'HyperFrames' 'npm package' $(if ($script:IsDryRun) { 'DRYRUN' } else { 'FAILED' }) 'local Node.js is not available yet'; return }
     $pkg = Join-Path $script:Root 'package.json'
-    $ok = Invoke-Action 'npm install (HyperFrames) in the project folder' {
+    $ok = Invoke-Action 'npm install (HyperFrames, OpenFilm) in the project folder' {
         if (-not (Test-Path -LiteralPath $pkg)) { [IO.File]::WriteAllText($pkg, '{"name":"video-production","private":true,"version":"1.0.0","engines":{"node":">=22"}}', (New-Object Text.UTF8Encoding $false)) }
         $deps = (Get-Content -LiteralPath $pkg -Raw | ConvertFrom-Json)
-        $hasDep = ($deps.PSObject.Properties.Name -contains 'dependencies') -and ($deps.dependencies.PSObject.Properties.Name -contains 'hyperframes')
-        $npmArgs = if ($hasDep) { @('install', '--no-audit', '--no-fund') } else { @('install', 'hyperframes', '--no-audit', '--no-fund') }
+        $hasDep = ($deps.PSObject.Properties.Name -contains 'dependencies') -and ($deps.dependencies.PSObject.Properties.Name -contains 'hyperframes') -and ($deps.dependencies.PSObject.Properties.Name -contains 'openfilm')
+        $npmArgs = if ($hasDep) { @('install', '--no-audit', '--no-fund') } else { @('install', 'hyperframes', 'openfilm@0.5.8', '--no-audit', '--no-fund') }
         $r = Invoke-Native $npm $npmArgs $script:Root
         if ($r.ExitCode -ne 0) { throw "npm exit code $($r.ExitCode)" }
     }
+    if (-not $script:IsDryRun) { if ($ok -and (Test-Path -LiteralPath $of)) { Add-Result 'OpenFilm' 'npm package' 'INSTALLED' 'its browser (about 120 MB) downloads on first use' } else { Add-Result 'OpenFilm' 'npm package' 'FAILED' 'see the log file' } }
     if ($script:IsDryRun) { Add-Result 'HyperFrames' 'npm package' 'DRYRUN' 'would be installed' }
     elseif ($ok -and (Test-Path -LiteralPath $hf)) { Add-Result 'HyperFrames' 'npm package' 'INSTALLED' ('version ' + (Get-Content -LiteralPath $hf -Raw | ConvertFrom-Json).version) }
     else { Add-Result 'HyperFrames' 'npm package' 'FAILED' 'see the log file' }
@@ -318,7 +320,7 @@ function Install-PythonEnvironment {
     }
     else { Add-Result 'Python venv' '.venv' 'OK' ((Invoke-Native $venvPy @('--version')).Output.Trim()) }
 
-    $required = @('openai-whisper', 'yt-dlp', 'kokoro-onnx', 'soundfile', 'torch')
+    $required = @('openai-whisper', 'yt-dlp', 'kokoro-onnx', 'soundfile', 'earshot', 'torch')
     $missing = @($required | Where-Object { -not (Test-PipPackage $venvPy $_) })
     if ($missing.Count -eq 0) { Add-Result 'Python packages' ($required -join ', ') 'OK' 'all installed'; return }
 
@@ -330,7 +332,7 @@ function Install-PythonEnvironment {
         }
         $req = Join-Path $script:Root 'requirements.txt'
         if (-not (Test-Path -LiteralPath $req)) {
-            [IO.File]::WriteAllText($req, ("openai-whisper==20250625`r`nyt-dlp[default]==2026.10.26`r`nkokoro-onnx==0.6.1`r`nsoundfile==0.14.0`r`n"), (New-Object Text.UTF8Encoding $false))
+            [IO.File]::WriteAllText($req, ("openai-whisper==20250625`r`nyt-dlp[default]==2026.10.26`r`nkokoro-onnx==0.6.1`r`nsoundfile==0.14.0`r`nearshot @ https://github.com/Leonxlnx/earshot/archive/613c86743cc912c1dbbbf7a8c54ac472184b5b05.zip`r`n"), (New-Object Text.UTF8Encoding $false))
         }
         $r = Invoke-Native $venvPy @('-m', 'pip', 'install', '--quiet', '-r', $req)
         if ($r.ExitCode -ne 0) { throw "pip install -r requirements.txt failed (exit code $($r.ExitCode))" }

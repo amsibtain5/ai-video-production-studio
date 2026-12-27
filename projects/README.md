@@ -7,3 +7,5 @@ projects/
 ```
 
 Source clips stay in `raw`; finished videos go to `exports`.
+
+OpenFilm versions go in their own folder, `EPxx-slug-openfilm/`, made from copies. Projects started inside OpenFilm Studio land in `openfilm/` (not tracked by git).

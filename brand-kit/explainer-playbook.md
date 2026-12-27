@@ -54,7 +54,7 @@ Use at least five of these per episode, and never the same type more than twice 
 ## 5. B-roll: more real footage
 | # | Technique | Seen in | Our rule |
 |---|---|---|---|
-| B1 | **About half the frames are real footage** | Practical Engineering, Wendover, B1M | Aim for 30–40% licensed real footage per episode; AI clips carry mood and the recurring sets; MG for mechanisms. |
+| B1 | **About half the frames are real footage** | Practical Engineering, Wendover, B1M | Aim for about 50% licensed real footage per episode, about 35% full-screen MG for mechanisms, about 15% AI clips for mood and recurring sets. No drawn stretch over about 30 s; show the real thing first, then open it up; put graphics over footage where possible. |
 | B2 | **Archive footage for history** | Wendover | Public-domain archive first: US federal agencies' footage and photos are usually public domain, and Wikimedia Commons PD/CC0. Check each item and log it. |
 | B3 | **Real footage at each Part's peak** | B1M, Practical Engineering | Mark PEAK in the script; licence check before download. |
 | B4 | **Slow moves on real footage** (push-in, pan) | all | Gentle push-ins on stills and stock; no shaky zooms. |
@@ -69,4 +69,4 @@ Use at least five of these per episode, and never the same type more than twice 
 - [ ] One absurd-but-true detail, 2–3 SPOT IT beats (C3, C4)
 - [ ] 3–6 light moments within the limits (H1–H4)
 - [ ] At least 5 motion-graphic types, no type 3 times in a row (M1–M7)
-- [ ] 30–40% licensed real footage, PEAK shots marked (B1, B3)
+- [ ] About 50% licensed real footage, PEAK shots marked, no drawn stretch over about 30 s (B1, B3)

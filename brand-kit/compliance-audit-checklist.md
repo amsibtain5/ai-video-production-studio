@@ -3,7 +3,7 @@
 Companion to `brand-kit/monetization-guardrails.md` and `brand-kit/content-policy.md`.
 
 **When:** run on every episode (1) after the script is approved, (2) again after the shot table and asset list exist, before the final render, and (3) on the upload metadata before publishing.
-**Output:** `references/EPxx_audit.md`, one row per item: PASS / REVIEW / FAIL / NOT YET (input doesn't exist yet), with the exact beat or shot ID (e.g. B16, S05) for every REVIEW or FAIL, and a fix list. No render or upload while any item is FAIL.
+**Output:** `references/EPxx/EPxx_audit.md`, one row per item: PASS / REVIEW / FAIL / NOT YET (input doesn't exist yet), with the exact beat or shot ID (e.g. B16, S05) for every REVIEW or FAIL, and a fix list. No render or upload while any item is FAIL.
 
 ## 1. Script & editorial originality (inauthentic / reused content check)
 - [ ] **Distinct Episode Arc:** Does this episode present an original investigation, unique narrative arc, and custom explanation rather than a generic, mass-produced template?

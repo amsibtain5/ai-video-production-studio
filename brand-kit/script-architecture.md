@@ -12,6 +12,19 @@ Use as a source for every video script (`prompts/02`, `/yt-script`), together wi
 - Surface a clear mystery, counterintuitive claim, or real-world stake in the opening lines, then briefly preview the journey so the viewer knows what question will be answered.
 - Ensure the spoken opening matches the visual hook and doesn't spoil the biggest payoff too early.
 
+- **Read `brand-kit/thumbnail-hook-mindset.md` first:** open on a wide or striking picture, change pictures quickly, and reveal the object last.
+- **Suspense test (owner's rule, 2026-12-22, every video):** the hook must make leaving feel like missing the answer. Before a script is approved, all six must be true:
+  1. **First sentence, first 3 seconds:** a threat, an impossibility or a contradiction about something the viewer uses. Never a definition or a scene-setting line.
+  2. **Personal stake by 0:10:** what happens to *you* if this fails.
+  3. **One big question, asked aloud by 0:20,** that the video answers only in its last third.
+  4. **Reject the obvious answers** by 0:30, without giving the real one.
+  5. **A new image or a turn every 2-4 seconds,** the strongest visual of the episode first, and sound that builds and then drops out before the question.
+  6. **A promise with a number, place or countdown** that stays on screen or comes back in every Part.
+- Write **three different hooks** for each episode, score them with `/yt-script` (`hookscore.py`), read the winner aloud, and show the owner all three.
+- **Every Part ends on an unanswered question** that the next Part opens with. Re-hook at about 25%, 50% and 75% of the running time.
+- After upload, check first-30-second retention. If more than 25-30% leave, the next hook changes; note why in the episode audit.
+- Suspense comes from true facts only: no fake danger, no promise the video does not keep (`content-policy.md`).
+
 ## 3. Mid-Script Cliffhangers & Open Loops (Retention Bridges)
 - Plant open loops and mini-cliffhangers before section transitions or ad/pacing breaks so viewers feel compelled to stay for the next reveal (e.g., pointing to a hidden vulnerability, a looming limit, an apparent paradox, or an unresolved question answered in the next part).
 - Pay off every major open loop you open—never dangle a cliffhanger and forget to resolve it.

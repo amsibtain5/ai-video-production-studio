@@ -10,7 +10,7 @@ Health check any time: `.\scripts\verify-environment.ps1`
 ```powershell
 .\scripts\new-episode.ps1 -Episode EP02 -Title "Working title" -Slug my-topic
 ```
-(`EP02` and `my-topic` are examples; use your own episode number and a short slug.) Creates `raw\EP02`, `projects\EP02-my-topic`, `exports\EP02\thumbnails`, `references\EP02_brief.md` and a row in `references\episode-log.csv`. Then tell Claude:
+(`EP02` and `my-topic` are examples; use your own episode number and a short slug.) Creates `raw\EP02`, `projects\EP02-my-topic`, `exports\EP02\thumbnails`, `references\EP02\EP02_brief.md` and a row in `references\episode-log.csv`. Then tell Claude:
 ```text
 Research the idea for EP02 in my niche "[your niche]". Follow prompts/01-video-idea-research.md.
 ```
@@ -38,11 +38,11 @@ Generate the narration for EP02 with the local voice. Follow prompts/05-voiceove
 ## 4. Invoke the skills
 Type the skill name or describe the job:
 ```text
-/yt-viral rank references/EP02_viral_data.json and tell me which idea I could make this week
+/yt-viral rank references/EP02/EP02_viral_data.json and tell me which idea I could make this week
 /yt-script write EP02: 8 beats, 24 words each, US English, five scored hooks
 /yt-package ten titles for EP02, lint them, keep two with thumbnail briefs
 /yt-seo write the description and hashtags for EP02
-/yt-retention analyse references/EP02_analytics/retention.csv
+/yt-retention analyse references/EP02/EP02_analytics/retention.csv
 /watch exports/EP02/EP02_final_vertical_9x16.mp4 and tell me if any frame looks glitchy
 ```
 Skills never publish anything.
@@ -67,7 +67,7 @@ Result: `exports/EP02/thumbnails/`.
 
 ## 8. Generate YouTube metadata
 ```text
-Write the YouTube metadata for EP02. Follow prompts/11-youtube-seo-metadata.md: titles with lint results, description, hashtags, pinned comment and the AI-disclosure answers. Save to references/EP02_metadata.md.
+Write the YouTube metadata for EP02. Follow prompts/11-youtube-seo-metadata.md: titles with lint results, description, hashtags, pinned comment and the AI-disclosure answers. Save to references/EP02/EP02_metadata.md.
 ```
 
 ## 9. Validate the final video

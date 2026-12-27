@@ -8,7 +8,7 @@
 - `exports/{EPISODE}/{EPISODE}_final*_*.mp4` and the plan (length, ratio, script).
 
 ## Outputs
-- `references/{EPISODE}_qc.md`: a table of results (pass/fail), the frames you viewed, and open issues.
+- `references/{EPISODE}/{EPISODE}_qc.md`: a table of results (pass/fail), the frames you viewed, and open issues.
 
 ## Prompt
 ```text
@@ -23,9 +23,9 @@ For each file run and tabulate:
 3. Silence gaps: ffmpeg -hide_banner -nostats -i <file> -af silencedetect=noise=-45dB:d=0.7 -vn -f null -   (long silence inside narration is a problem)
 4. Loudness and clipping: ffmpeg -hide_banner -nostats -i <file> -vn -af ebur128=peak=true -f null -   (integrated about -14 LUFS, peak below -1 dBFS)
 5. Frames: extract 1 frame at 0.3 s, every shot start, and the last second into one contact sheet and describe them (correct order, no broken faces, captions readable and inside the safe area, end card present).
-6. Narration check: run whisper on the audio of the final file and compare with references/{EPISODE}_script.md (the words must match).
+6. Narration check: run whisper on the audio of the final file and compare with references/{EPISODE}/{EPISODE}_script.md (the words must match).
 7. Beginning and end: the first frame must already show the hook; the last frame must not be black.
-Write references/{EPISODE}_qc.md with PASS/FAIL per item and the exact command output for any FAIL. If anything fails, propose the smallest fix and wait for my approval.
+Write references/{EPISODE}/{EPISODE}_qc.md with PASS/FAIL per item and the exact command output for any FAIL. If anything fails, propose the smallest fix and wait for my approval.
 ```
 
 ## Final checklist

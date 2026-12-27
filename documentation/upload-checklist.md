@@ -37,7 +37,7 @@ Generic settings learned on the first upload (2026-12-18). The episode's own val
 
 ## Shorts
 - **Upload from the phone** (the regular YouTube app, not the Studio app: Studio can't upload): + → Upload a video → pick the file. Move the file to the phone through Google Drive or a USB cable, not a chat app (it compresses video).
-- **Cover:** a Short has no uploaded thumbnail. In the app, tap the pencil on the preview and pick a clear frame with a bold graphic or title. A laptop upload can't choose it.
+- **Cover:** upload a custom 9:16 image (2160x3840 JPG or PNG) in Studio on a computer: Content → Shorts → the Short → Thumbnail → Upload file → Save. It works on a published Short too, and the account must be verified (YouTube Help, checked December 2026). No such button? In the phone app pick a clear frame: a realistic close-up of an everyday object with a big two-line title works better than a drawing or chart, so build the first second of the Short as its cover. 
 - In the app: title, description, Visibility → Schedule, audience "not made for kids", location. Tap Upload.
 - **Then on the laptop** (Studio → Content → Shorts → the Short → Details): Related video = the long video; playlist; Show more → Altered or synthetic content (Yes for realistic AI), category, language, location, tags; Save.
 - **Description:** hook line, "full story in the linked video", **one source** line, 3 hashtags. No credits list.
