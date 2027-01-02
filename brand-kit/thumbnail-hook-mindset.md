@@ -30,6 +30,8 @@ The thumbnail is the backbone of the video and the hook is its promise. A viewer
 
 ## Hooks
 **Wants**
+- An honest review of every hook with `prompts/02b-hook-review.md`: its first 5 seconds must continue the thumbnail's promise.
+- A 30-second hook in long videos (40 at most), with Part 1 starting by 0:40; full timing in `script-architecture.md` section 2.
 - An opening picture that is beautiful and wide or striking, such as a colourful city from above.
 - Quick changes of picture in the first 10 seconds, with the mystery named at once.
 - State-of-the-art motion graphics, used on top of real footage.

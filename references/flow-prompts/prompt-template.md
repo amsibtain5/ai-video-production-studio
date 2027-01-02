@@ -1,4 +1,6 @@
-# Prompt template (one clip)
+# Prompt template (one simple clip)
+
+For simple text-only shots. Hooks, key shots and returning places use the image-first format in `image-video-rules.md`, which wins if the two disagree.
 
 Copy, fill, paste into Flow. Keep sentences short and concrete.
 

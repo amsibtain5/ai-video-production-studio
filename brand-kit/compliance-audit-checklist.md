@@ -5,6 +5,12 @@ Companion to `brand-kit/monetization-guardrails.md` and `brand-kit/content-polic
 **When:** run on every episode (1) after the script is approved, (2) again after the shot table and asset list exist, before the final render, and (3) on the upload metadata before publishing.
 **Output:** `references/EPxx/EPxx_audit.md`, one row per item: PASS / REVIEW / FAIL / NOT YET (input doesn't exist yet), with the exact beat or shot ID (e.g. B16, S05) for every REVIEW or FAIL, and a fix list. No render or upload while any item is FAIL.
 
+## 0. Opening gates (title, thumbnail and hook)
+Details: `prompts/02b-hook-review.md`. A missing gate is a FAIL.
+- [ ] **Gate 1, opening lock:** Did the owner approve the title, thumbnail idea and hook together, with a hook score of 80 or more, before the voice was recorded?
+- [ ] **Gate 2, hook preview:** Did the owner approve the preview of the first 40 seconds before the other parts were built?
+- [ ] **Gate 3, final check:** Does the finished opening still match the final title and every thumbnail in the test, with the answer hidden, including on the title card?
+
 ## 1. Script & editorial originality (inauthentic / reused content check)
 - [ ] **Distinct Episode Arc:** Does this episode present an original investigation, unique narrative arc, and custom explanation rather than a generic, mass-produced template?
 - [ ] **Deep-Answer Value:** Does the script move beyond surface summaries to answer specific "why" and "how" questions with verified mechanisms, trade-offs, and constraints?

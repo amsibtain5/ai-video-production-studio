@@ -9,9 +9,14 @@ Created {{DATE}}. Project folder: `projects/{{EPISODE}}-{{SLUG}}/`. Fill this in
 - **Objective** (views, follows, test of a new hook...):
 - **Platforms:** YouTube Shorts / TikTok / Reels / Facebook
 
-## 2. Hook (first 2 seconds)
+## 2. Hook (starts in the first 2 seconds; long videos: 30 seconds, 40 at most, Part 1 by 0:40)
 Write 5 options, score the best two with `hookscore.py` (see prompts\02).
 1.
+
+**Opening lock (all three approved together by the owner before recording; see `prompts/02b-hook-review.md`):**
+| Title | Thumbnail idea (words + picture) | Hook, first line | Review score (80 or more) | Owner's yes (date) |
+|---|---|---|---|---|
+| | | | | |
 
 ## 3. Beats and shots (one beat per shot, about 8 s each)
 | Shot | Time | Narration (24 words or fewer) | On screen | Flow prompt file / clip |

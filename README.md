@@ -40,7 +40,7 @@ If anything fails, see "Troubleshooting" in `documentation/video-production-guid
 | 2 | `documentation/quick-start.md` | Copy-paste actions: new episode, where files go, editing, subtitles, thumbnail, metadata, final check |
 | 3 | `documentation/new-channel-setup.md` | What to fill in for a new channel or character |
 | 4 | `documentation/video-production-guide.md` | The full reference: architecture, every folder, every skill (section 1.5), the 12-stage workflow, reach and policy advice, troubleshooting |
-| 5 | `prompts/01` to `13` | One ready prompt per production stage |
+| 5 | `prompts/00` to `13` | One ready prompt per production stage |
 | 6 | `brand-kit/ai-disclosure-checklist.md` | What to do before you publish (AI labels, platform rules) |
 | 7 | `CLAUDE.md` | The rules Claude follows in this workspace (your preferences live here) |
 

@@ -5,6 +5,7 @@
 **Skills and tools:** `/hyperframes` (contract, `references/captions.md`, `motion.md`), `/hyperframes-registry` (ready-made blocks: `npx hyperframes catalog --query ...`, `npx hyperframes add <name>`), `/motion-design` (timing and easing), `npx hyperframes check`, `snapshot`.
 
 ## Inputs
+- **Gate:** the opening lock is approved (`02b-hook-review.md`). Build the hook first and get the owner's yes on its preview before starting any other part.
 - The HyperFrames project `projects/{EPISODE}-{SLUG}/` with clips and narration.
 - Caption text and timing (from the script and `assets/voice/whisper/*.json`).
 - Brand elements in `brand-kit/` (logo, colors, fonts); caption style from `brand-kit/voice.md` (readable, on all videos).

@@ -22,9 +22,10 @@ Verify first: references/{EPISODE}/{EPISODE}_research.md must exist; if referenc
 
 Rules:
 - {N} beats, one per 8-second shot, each narration line 24 words or fewer, US English, short plain sentences, numbers spelled out.
-- Hook in the first 2 seconds. Write FIVE hook options, score them with hookscore.py
+- Hook starts in the first 2 seconds; in long videos it runs 30 seconds (40 at most) and Part 1 starts by 0:40. Write FIVE hook options, score them with hookscore.py
   (.\.venv\Scripts\python.exe .claude\skills\yt-script\hookscore.py <hooks.txt>), keep the top two with their scores.
   Stories score low on that tool by design (it rewards advice hooks), so also say which hook creates the strongest question in the first second.
+- Then review the chosen hook with prompts/02b-hook-review.md; it needs 80/100 before recording.
 - A turn by beat 2, the payoff by beat {N-1}, a single ask at the end. No channel intro, no "before we start".
 - Never invent statistics or sources; story numbers are fiction and must be labelled as such.
 - Mark every beat with [ON SCREEN: ...].

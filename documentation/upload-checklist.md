@@ -2,6 +2,43 @@
 
 Generic settings learned on the first upload (2026-12-18). The episode's own values live in `exports/EPxx/EPxx_upload_package.md`. Skills write; the owner uploads.
 
+## Where to do what (rule, 2026-12-31)
+**Upload everything from the laptop in YouTube Studio (studio.youtube.com), long videos and Shorts.** The phone is for checking, replying to comments and picking a cover frame as a backup. Every `exports/EPxx/EPxx_upload_package.md` must contain this section.
+
+| Job | Where | Device |
+|---|---|---|
+| Upload the long video, title, description, tags, thumbnail, schedule | YouTube Studio in a browser | Laptop |
+| Altered content: Yes, category, language, playlist | YouTube Studio | Laptop |
+| Subtitles, end screen, cards | YouTube Studio | Laptop |
+| Test & compare (thumbnails or titles) | YouTube Studio, **after the video is public** | Laptop only |
+| Upload a Short with its custom 9:16 cover, Related video, schedule | YouTube Studio in a browser | Laptop |
+| Short's cover when Studio shows no upload button | YouTube app: pick a frame | Phone (backup only) |
+| Pin the first comment | YouTube Studio or the video page, signed in as the channel | Laptop or phone |
+| Reply to comments, quick look at the numbers | YouTube Studio app | Phone |
+| Watch the published video once, as a viewer sees it | YouTube app | Phone |
+| Download the numbers (CSV) | YouTube Studio | Laptop |
+
+- Shorts up to three minutes, vertical or square, can be uploaded in Studio on a computer; custom Shorts covers can only be added there, and the account must be verified (YouTube Help, checked 2026-12-31).
+- Test & compare works on a computer only, needs advanced features, and is not available for Shorts or private videos. A scheduled video is private until it goes live, so start the test afterwards.
+- Never move a video file through a chat app: it compresses the video.
+
+## End screen and cards (rule, 2027-01-01)
+Every `exports/EPxx/EPxx_upload_package.md` must contain a section with this name: the two short explanations below, a table with the exact values, and the steps.
+**End screen:** clickable boxes over the last 5 to 20 seconds. They catch viewers who finished and send them to another video or to Subscribe. The drawn end card in our video is only a picture: nothing on it can be clicked until these elements are placed on top.
+**Card:** a small teaser in the top right corner that appears at a moment you choose while the video plays. It links to another video when the talk touches that subject. Up to five per video; we use one or two, never in the hook.
+
+**Table for every package:** end screen elements; start and end time (read from the finished video, when the drawn boxes are fully visible); which video goes in the WATCH NEXT frame; Subscribe position; card target, exact time and the spoken line it follows; card text (30 characters or fewer).
+
+**Choosing**
+- End screen: one video plus Subscribe, matching the drawn end card. Pick the video that best continues the subject; "Best for viewer" is the fallback. The last 5 to 20 seconds only; the video must be at least 25 seconds long and not made for kids.
+- Card: put it right after a line that touches the other video's subject, past the middle of the video if possible, because it can lead viewers away. Never in the hook, on a key reveal or during the end screen (YouTube hides card teasers there).
+- Only link to a public video. With one upload, keep Subscribe only.
+
+**When a new episode goes public:** go back to the previous episode, set its end screen video and a card to the new one, and update both packages.
+**Check:** tap both links on the phone after publishing.
+**Shorts:** no end screen or cards; use Related video.
+Source: YouTube Help, end screens (answer/6388789) and info cards (answer/6140493), checked 2027-01-01.
+
 ## Once per channel
 - Video watermark: Studio → Customization → Branding → Video watermark. A 150×150 PNG (under 1 MB) made from the profile logo; display time Entire video. It is a subscribe button on desktop and TV; it does not affect recommendations.
 
@@ -24,7 +61,7 @@ Generic settings learned on the first upload (2026-12-18). The episode's own val
 ## Video elements
 - Subtitles: upload the Whisper SRT "with timing" (optional when captions are burned in; helps search and translation).
 - End screen: pick the template that matches the end card drawn in the video, move the elements to start when the end card starts, and align them to the drawn boxes with the playhead on the card. With only one upload, keep Subscribe only and add the video element later.
-- Cards: add once there is another video to point to.
+- Cards: one or two, chosen as in "End screen and cards" above.
 
 ## Visibility
 - **Schedule** (not Public now): 2–4 PM US Eastern for a US/UK audience, entered in the uploader's own time zone (check the label under the date). Upload 3+ hours early so the 1440p version finishes processing. No premiere for a new channel.
@@ -36,10 +73,10 @@ Generic settings learned on the first upload (2026-12-18). The episode's own val
 - Test one thing at a time: thumbnails first, then titles with the winning thumbnail. Record each winner in the episode audit and `brand-kit/voice.md`.
 
 ## Shorts
-- **Upload from the phone** (the regular YouTube app, not the Studio app: Studio can't upload): + → Upload a video → pick the file. Move the file to the phone through Google Drive or a USB cable, not a chat app (it compresses video).
+- **Upload from the laptop** in YouTube Studio: Create → Upload videos → pick the file (changed 2026-12-31; it used to be the phone, only to pick the cover frame).
 - **Cover:** upload a custom 9:16 image (2160x3840 JPG or PNG) in Studio on a computer: Content → Shorts → the Short → Thumbnail → Upload file → Save. It works on a published Short too, and the account must be verified (YouTube Help, checked December 2026). No such button? In the phone app pick a clear frame: a realistic close-up of an everyday object with a big two-line title works better than a drawing or chart, so build the first second of the Short as its cover. 
-- In the app: title, description, Visibility → Schedule, audience "not made for kids", location. Tap Upload.
-- **Then on the laptop** (Studio → Content → Shorts → the Short → Details): Related video = the long video; playlist; Show more → Altered or synthetic content (Yes for realistic AI), category, language, location, tags; Save.
+- On the upload pages: title, description, custom cover, audience "not made for kids", Visibility → Schedule.
+- **In the same Details page** (Studio → Content → Shorts → the Short → Details): Related video = the long video; playlist; Show more → Altered or synthetic content (Yes for realistic AI), category, language, location, tags; Save.
 - **Description:** hook line, "full story in the linked video", **one source** line, 3 hashtags. No credits list.
 - **Tags:** optional and weak; 5–6 for spellings and names, no more.
 - **Playlist:** one public playlist per series (long video first, then the Shorts in posting order) with a 1–2 sentence description in search words.

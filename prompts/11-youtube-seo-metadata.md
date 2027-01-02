@@ -36,6 +36,8 @@ Save to references/{EPISODE}/{EPISODE}_metadata.md and update references/episode
 - Shorts titles: 45 characters or fewer, different words from the long video title; set Related video to the long episode.
 - Avoid keyword stuffing, repeated tags and unrelated hashtags (against YouTube's terms).
 
+Copy the "Where to do what" table from `documentation/upload-checklist.md` into every upload package, and write its "End screen and cards" section with exact times for this episode (read them from the finished video).
+
 Studio settings at upload (Details, video elements, schedule, after publishing): `documentation/upload-checklist.md`.
 
 ## Check before moving on

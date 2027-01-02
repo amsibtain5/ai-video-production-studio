@@ -179,7 +179,7 @@ Use `scripts\setup-video-production.ps1` for everything below in one go (section
 |---|---|---|---|---|
 | `raw/` | Original Flow clips, e.g. `raw/EPxx/EPxx_S01.mp4` to `S08.mp4`. **Never edited.** Move loose downloads into the right episode folder by hand | 4 | You (downloads) | **Keep, back up** |
 | `references/` | `episode-log.csv`, `content-plan.md`; one folder per episode, `references/EPxx/`, holding everything for that episode: `EPxx_script.md`, `EPxx_research.md`, `EPxx_brief.md`, `EPxx_audit.md`, `EPxx_prompts.md` (Flow), `EPxx_viral_data.json`, `_metadata.md`, `_qc.md` | 1 to 12 | Claude and you | Keep |
-| `references/flow-prompts/` | Shared Flow guides: `style-bible.md` (template to fill in), `prompt-template.md`, `cinematography-guide.md`, `clip-log.csv` (episode prompts live in `references/EPxx/`) | 3, 4 | Claude and you | Keep |
+| `references/flow-prompts/` | Shared Flow guides: `image-video-rules.md` (main prompt rules, read first), `style-bible.md` (template to fill in), `prompt-template.md`, `cinematography-guide.md`, `clip-log.csv` (episode prompts live in `references/EPxx/`) | 3, 4 | Claude and you | Keep |
 | `brand-kit/` | `voice.md` (voice profile template to fill in), `ai-disclosure-checklist.md`; logo, intro/outro, colors go here | all | You and Claude | Keep |
 | `assets/music`, `assets/sfx` | CC0 audio from `sfx` (one track, one whoosh so far) | 7 | `sfx` tool | Keep; sources in `attributions.md` |
 | `assets/images` | Your character reference images (front, three-quarter, face) saved from Google | 4 | You (from Google) | Keep |
@@ -505,7 +505,7 @@ flowchart LR
 ## Stage 3: Scene breakdown and prompts
 - **Do:** convert the script into a shot table, then write one Flow prompt per shot.
 - **Skill/tool:** none; files in `references/flow-prompts/`. **Prompts:** `prompts/03-scene-breakdown.md`, `prompts/04-ai-video-generation-prompts.md`.
-- **Inputs:** approved script, `style-bible.md`, `prompt-template.md`, `cinematography-guide.md` (camera angles, shot sizes and movements for the `CAMERA:` line).
+- **Inputs:** approved script, `image-video-rules.md` (read first), `style-bible.md`, `prompt-template.md`, `cinematography-guide.md` (camera angles, shot sizes and movements for the `CAMERA:` line).
 - **Outputs:** shot table in `references/EPxx/EPxx_brief.md`; `references/EPxx/EPxx_prompts.md`; one `pending` row per shot in `clip-log.csv`.
 - **Consistency rules:**
   - **Characters:** create reference images once (Flow image generation: front, three-quarter and face views), name them (`@[name]_front` ...), keep copies in `assets/images/`, attach up to three per prompt (Flow's limit for reference images), and define the character in the prompt only by those references; the full text description stays in `style-bible.md` as a fallback.
@@ -639,7 +639,7 @@ Run `prompts/12-video-quality-check.md` on every export; it writes `references/E
 ## 3.2 Script optimization
 - **Opening hook:** the first 2 seconds must show or ask something. Write five hooks, score them (`hookscore.py`), keep two. Story hooks score low on that tool by design, so also ask which one opens the strongest question.
 - **No unnecessary introductions:** no channel intro, no "before we start". Start inside the story.
-- **Default intro/outro (used until you set your own in `CLAUDE.md`):** no logo sting before the hook; the channel or episode title card overlays a shot once the hook has landed (about 0:30–0:40); the outro is a short end-screen card of 5–20 s (logo, one "watch next" frame, a subscribe circle) that YouTube's end-screen elements sit on, with one spoken closing line at most.
+- **Default intro/outro (used until you set your own in `CLAUDE.md`):** no logo sting before the hook; the channel or episode title card overlays a shot once the hook has landed (about 0:30; Part 1 starts by 0:40); the outro is a short end-screen card of 5–20 s (logo, one "watch next" frame, a subscribe circle) that YouTube's end-screen elements sit on, with one spoken closing line at most.
 - **Curiosity gaps:** open a question in beat 1 and answer it at the payoff, not before.
 - **Story progression:** a turn by beat 2, rising stakes, the payoff in the last third, one memorable closing line.
 - **Pattern interrupts:** change picture or sound at every beat; a new place or an unexpected action. Do not let two beats feel the same.
@@ -766,7 +766,7 @@ All other items in this framework are new files.
 ## E. Detailed tool options (moved from CLAUDE.md to keep it short)
 
 **Google Flow clips and publishing.** Clips are generated in Google Flow and posted to YouTube, TikTok, Instagram and Facebook.
-- **Prompts and consistency:** `references/flow-prompts/` (`style-bible.md`, `prompt-template.md`, `clip-log.csv`). Log every generated clip. Flow downloads go to `raw/EPxx/` and are never edited in place.
+- **Prompts and consistency:** `references/flow-prompts/` (`image-video-rules.md`, `style-bible.md`, `prompt-template.md`, `clip-log.csv`). Log every generated clip. Flow downloads go to `raw/EPxx/` and are never edited in place.
 - **Character reference images:** create them once in Google Flow (front, three-quarter, face), name them `@name_front`, `@name_three-quarter`, `@name_face`, and write the names in `CLAUDE.md` and `style-bible.md`. In prompts, a recurring character is defined only by these @ images in the SUBJECT line ("[Character] exactly as shown in @name_front, ...") with no repeated text description; the full sentence lives in `style-bible.md` as the master and fallback. If Flow uses other names, find and replace them in the episode's prompts file and `clip-log.csv`. A finished sample is in `examples/`.
 - **Ratio and model:** generate clips natively at the ratio you publish (9:16 for Shorts/TikTok/Reels); do not plan to crop 9:16 from 16:9. Platforms accept any AI model's file, so choose the Flow model by quality, length options and credit cost (Veo 3.1 for 8-second shots; Omni Flash 1.2 for Agent editing and Extend) and record it in `clip-log.csv`. In Flow the aspect ratio control is called Orientation, in the generation settings at the bottom of the prompt box.
 - **Music:** in-app music (TikTok/Instagram) can only be added inside those apps; for exports use CC0 audio from `sfx`.

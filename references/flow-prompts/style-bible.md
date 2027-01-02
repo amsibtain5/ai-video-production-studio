@@ -2,6 +2,8 @@
 
 Every `[FILL IN: ...]` is a placeholder. Fill the file in once, then paste the relevant lines into every Flow prompt. Consistency across clips is what makes a channel look intentional. A finished example (from another project) is in `examples/style-bible.sample-channel.md`; copy its structure, not its content.
 
+**Prompt rules come first:** `image-video-rules.md` decides how every prompt is written; this file adds the channel's own details (full order in `README.md`).
+
 ## Channel look
 - Overall style: [FILL IN: genre and mood, e.g. "cinematic, moody short stories" / "bright explainer" / "documentary"]
 - Colour palette: [FILL IN: 3 to 5 colours or words, e.g. "warm sunset oranges, deep teal shadows"]
